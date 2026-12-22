@@ -1362,16 +1362,16 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendP
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 // ─────────────────────────────────────────────────────────────
-// PEGAR ACÁ la configuración del proyecto de Firebase de Franco
-// (Firebase Console → Configuración del proyecto → Tus apps → App web → "Config")
+// Configuración del proyecto de Firebase de Franco (la apiKey de Firebase es pública por diseño;
+// la protección real son las reglas de Firestore/Storage y la restricción por dominio)
 // ─────────────────────────────────────────────────────────────
 const firebaseConfig = {
-  apiKey: "PEGAR_API_KEY",
-  authDomain: "PEGAR_PROYECTO.firebaseapp.com",
-  projectId: "PEGAR_PROYECTO",
-  storageBucket: "PEGAR_PROYECTO.firebasestorage.app",
-  messagingSenderId: "PEGAR",
-  appId: "PEGAR"
+  apiKey: "AIzaSyDSY83WrSykH8XJS6Am1Q2eDpUGXtY5EFM",
+  authDomain: "francobalmacedainmobiliaria.firebaseapp.com",
+  projectId: "francobalmacedainmobiliaria",
+  storageBucket: "francobalmacedainmobiliaria.firebasestorage.app",
+  messagingSenderId: "109268802049",
+  appId: "1:109268802049:web:b37411800ca9cf65053e00"
 };
 
 if (String(firebaseConfig.apiKey).startsWith('PEGAR')) {
