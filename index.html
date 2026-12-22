@@ -1354,7 +1354,7 @@
 <!-- ============ FIREBASE ============ -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, getDocs, onSnapshot, query, where, orderBy, serverTimestamp, runTransaction, writeBatch, deleteField }
+import { initializeFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, getDocs, onSnapshot, query, where, orderBy, serverTimestamp, runTransaction, writeBatch, deleteField }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
@@ -1382,7 +1382,8 @@ if (String(firebaseConfig.apiKey).startsWith('PEGAR')) {
   // Segunda instancia: sirve para crear usuarios nuevos sin cerrar la sesión del administrador
   const secondaryApp = initializeApp(firebaseConfig, 'secundaria');
 
-  window._db = getFirestore(fireApp);
+  // Detecta solo si la conexión normal está bloqueada (extensiones, redes, antivirus) y usa un modo alternativo
+  window._db = initializeFirestore(fireApp, { experimentalAutoDetectLongPolling: true });
   window._storage = getStorage(fireApp);
   window._auth = getAuth(fireApp);
   window._authSecondary = getAuth(secondaryApp);
