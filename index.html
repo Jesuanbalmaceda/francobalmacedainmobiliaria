@@ -1492,7 +1492,7 @@ window.addEventListener('firebase-ready', () => {
   // Sesión: Firebase la recuerda solo y la valida contra el servidor
   fb.onAuthStateChanged(auth, async user => {
     if (!user) { onLoggedOut(); return; }
-    try { await onLoggedIn(user); }
+    try { await Promise.race([onLoggedIn(user), new Promise((_, rej) => setTimeout(() => rej(new Error('tiempo de espera agotado leyendo tu perfil (Firestore no responde)')), 20000))]); }
     catch (e) {
       console.error(e);
       try { await fb.signOut(auth); } catch (x) {}
@@ -1518,9 +1518,14 @@ async function onLoggedIn(user) {
     return;
   }
   currentUser = { id: user.uid, email: user.email, ...data };
-  closeModal('modal-login');
   _setupMode = false;
-  startApp();
+  try { await startApp(); closeModal('modal-login'); }
+  catch (e) {
+    console.error(e);
+    currentUser = null;
+    try { await fb.signOut(auth); } catch (x) {}
+    mostrarLoginError('Error al abrir el panel: ' + (e && e.message || e));
+  }
 }
 
 function onLoggedOut() {
@@ -1590,8 +1595,9 @@ async function doLogin() {
   try {
     await fb.signInWithEmailAndPassword(auth, email, pw);
     document.getElementById('login-pass').value = '';
+    errEl.style.color = 'var(--gris)'; errEl.textContent = 'Sesión iniciada. Cargando tu perfil...';
   } catch (e) {
-    errEl.textContent = errMsg(e);
+    errEl.style.color = ''; errEl.textContent = errMsg(e);
   }
   btn.textContent = 'Ingresar'; btn.disabled = false;
 }
@@ -1883,6 +1889,15 @@ function renderBanners(items) {
     return link ? `<a class="${cls}" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
   }).join('');
 }
+
+// Diagnóstico: si algo falla mientras está abierto el login, mostrarlo en pantalla
+function _errorGlobal(msg) {
+  const m = document.getElementById('modal-login');
+  const el = document.getElementById('login-error');
+  if (m && el && m.classList.contains('open')) { el.style.color = ''; el.textContent = 'Error: ' + msg; }
+}
+window.addEventListener('error', e => _errorGlobal(e.message));
+window.addEventListener('unhandledrejection', e => _errorGlobal((e.reason && (e.reason.code || e.reason.message)) || String(e.reason)));
 
 // ── Selección para exportar a Excel ──
 const selectedIds = new Set();
