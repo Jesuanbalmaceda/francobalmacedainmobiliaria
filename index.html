@@ -369,7 +369,7 @@
   .hero-title { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(28px,5vw,52px); color:var(--blanco); line-height:1.08; }
   .hero-price { font-size:clamp(18px,2.4vw,26px); font-weight:500; color:var(--oro-suave); margin-top:12px; }
   .hero-sub { color:var(--gris-claro); font-size:15px; margin-top:12px; max-width:520px; line-height:1.55; }
-  .hero-cta { display:inline-block; margin-top:20px; padding:12px 26px; border:1px solid var(--oro); color:var(--blanco); background:rgba(10,10,10,.3); font-size:11px; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all .2s; text-decoration:none; }
+  .hero-cta { display:inline-block; align-self:flex-start; margin-top:20px; padding:12px 26px; border:1px solid var(--oro); color:var(--blanco); background:rgba(10,10,10,.3); font-size:11px; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all .2s; text-decoration:none; }
   .hero-cta:hover, .hero-cta:focus-visible { background:var(--oro); color:var(--negro); outline:none; }
   .hero-default { background:radial-gradient(ellipse at 70% 20%, #2a2418 0%, var(--negro) 62%); }
   .hero-arrow { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(10,10,10,.35); color:#fff; font-size:24px; line-height:1; cursor:pointer; z-index:5; transition:all .2s; }
@@ -1492,7 +1492,12 @@ window.addEventListener('firebase-ready', () => {
   // Sesión: Firebase la recuerda solo y la valida contra el servidor
   fb.onAuthStateChanged(auth, async user => {
     if (!user) { onLoggedOut(); return; }
-    try { await onLoggedIn(user); } catch (e) { console.error(e); }
+    try { await onLoggedIn(user); }
+    catch (e) {
+      console.error(e);
+      try { await fb.signOut(auth); } catch (x) {}
+      mostrarLoginError('No se pudo verificar tu cuenta (' + (e && e.code || e && e.message || 'error') + '). Si dice permission-denied, revisá que las reglas de Firestore estén publicadas.');
+    }
   });
 });
 
@@ -1569,6 +1574,7 @@ const _ERR = {
   'auth/user-disabled': 'Esta cuenta está deshabilitada.',
   'auth/email-already-in-use': 'Ya existe un usuario con ese email.',
   'auth/weak-password': 'La contraseña es muy débil (mínimo 8 caracteres).',
+  'permission-denied': 'Firebase rechazó la operación: revisá que las reglas de Firestore/Storage estén publicadas.',
   'auth/requires-recent-login': 'Por seguridad, volvé a ingresar y repetí el cambio.'
 };
 function errMsg(e) { return _ERR[e && e.code] || ('Error: ' + (e && e.message || e)); }
