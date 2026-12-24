@@ -442,6 +442,13 @@
     html { scroll-behavior:auto; }
   }
   #sel-bar:not(.visible) { visibility:hidden; }
+  @media(max-width:600px) {
+    .topbar { padding:8px 12px; gap:8px; flex-wrap:wrap; height:auto; }
+    .topbar-right { gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+    .topbar .btn-logout { padding:7px 10px; font-size:10px; letter-spacing:.06em; white-space:nowrap; }
+    .topbar .user-badge { font-size:12px; }
+    .modal-body input, .modal-body select, .modal-body textarea { font-size:16px; }
+  }
 
   .pub-social-link { display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:14px;background:var(--crema);border:1px solid var(--gris-claro);color:var(--negro);text-decoration:none;font-size:14px;font-weight:600 }
   .pub-social-link:hover { background:#ece8e0 }
