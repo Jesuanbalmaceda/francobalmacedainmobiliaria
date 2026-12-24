@@ -449,6 +449,69 @@
     .topbar .user-badge { font-size:12px; }
     .modal-body input, .modal-body select, .modal-body textarea { font-size:16px; }
   }
+  /* ── Asistente (chat) ── */
+  .chat-fab { position:fixed; right:20px; bottom:20px; z-index:150; display:inline-flex; align-items:center; gap:8px; background:var(--negro); color:var(--oro,#c9a96e); border:1px solid var(--oro,#c9a96e); padding:12px 18px; border-radius:30px; font-family:'DM Sans',sans-serif; font-size:13px; letter-spacing:.06em; cursor:pointer; box-shadow:0 6px 24px rgba(0,0,0,.35); }
+  .chat-fab:hover { background:#1b1b1b; }
+  .chat-panel { position:fixed; right:20px; bottom:20px; z-index:160; width:380px; max-width:calc(100vw - 24px); height:560px; max-height:calc(100vh - 40px); background:var(--blanco,#fff); border:1px solid var(--gris-claro,#ddd); box-shadow:0 12px 48px rgba(0,0,0,.35); display:flex; flex-direction:column; font-family:'DM Sans',sans-serif; }
+  .chat-head { background:var(--negro); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; }
+  .chat-head strong { display:block; font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:400; letter-spacing:.04em; }
+  .chat-head span { font-size:11px; color:#aaa; letter-spacing:.04em; }
+  .chat-head button { background:none; border:none; color:#fff; font-size:26px; cursor:pointer; line-height:1; padding:0 4px; }
+  .chat-msgs { flex:1; overflow-y:auto; padding:14px; background:var(--crema,#f3efe9); display:flex; flex-direction:column; gap:10px; }
+  .cb-msg { max-width:86%; padding:10px 13px; font-size:14px; line-height:1.45; white-space:pre-wrap; word-wrap:break-word; border-radius:3px; }
+  .cb-bot { background:#fff; border:1px solid var(--gris-claro,#ddd); align-self:flex-start; }
+  .cb-user { background:var(--negro); color:#fff; align-self:flex-end; }
+  .cb-note { align-self:center; font-size:12px; color:#4c6b4c; background:#e8f1e8; padding:6px 10px; border-radius:3px; }
+  .cb-msg a { color:inherit; text-decoration:underline; word-break:break-all; }
+  .cb-typing { opacity:.6; font-style:italic; }
+  .chat-modos { padding:10px 14px; display:flex; flex-direction:column; gap:8px; background:var(--crema,#f3efe9); }
+  .chat-modos button { background:#fff; border:1px solid var(--negro); padding:11px; font-size:13px; cursor:pointer; font-family:inherit; }
+  .chat-modos button:hover { background:var(--negro); color:#fff; }
+  .chat-form { display:flex; border-top:1px solid var(--gris-claro,#ddd); }
+  .chat-form input { flex:1; border:none; padding:14px; font-size:16px; font-family:inherit; outline:none; min-width:0; }
+  .chat-form button { background:var(--negro); color:#fff; border:none; padding:0 18px; cursor:pointer; font-family:inherit; font-size:13px; }
+  .chat-form button:disabled { opacity:.5; }
+  .chat-foot { font-size:10px; color:#888; text-align:center; padding:6px 10px; border-top:1px solid var(--gris-claro,#eee); }
+  /* asistente interno (panel) */
+  .asis-box { background:var(--blanco); border:1px solid var(--gris-claro); display:flex; flex-direction:column; height:calc(100vh - 300px); min-height:380px; }
+  .asis-box .chat-msgs { background:var(--crema); }
+  .asis-chips { display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px; border-top:1px solid var(--gris-claro); }
+  .asis-chips button { background:#fff; border:1px solid var(--gris-claro); padding:7px 11px; font-size:12px; cursor:pointer; font-family:inherit; }
+  .asis-chips button:hover { border-color:var(--oro); }
+  .cap-badge { display:inline-block; background:#e53e3e; color:#fff; border-radius:10px; font-size:10px; padding:1px 6px; margin-left:6px; vertical-align:middle; }
+  @media(max-width:600px) {
+    .chat-panel { right:0; bottom:0; width:100vw; max-width:100vw; height:100%; max-height:100%; border:none; }
+    .chat-fab { right:14px; bottom:14px; }
+    .asis-box { height:calc(100vh - 260px); }
+  }
+  /* ── CRM ── */
+  .cap-badge, .tab-badge { display:inline-block; background:#e53e3e; color:#fff; border-radius:10px; font-size:10px; padding:1px 6px; margin-left:6px; vertical-align:middle; }
+  #crm-toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,30px); background:var(--negro); color:#fff; padding:12px 18px; font-size:13px; border-left:3px solid var(--oro,#c9a96e); box-shadow:0 8px 30px rgba(0,0,0,.35); z-index:400; opacity:0; pointer-events:none; transition:all .3s; max-width:92vw; }
+  #crm-toast.show { opacity:1; transform:translate(-50%,0); pointer-events:auto; }
+  #crm-toast a { color:var(--oro,#c9a96e); margin-left:8px; }
+  .ped-resumen { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  .ped-resumen span { background:#fff; border:1px solid var(--gris-claro); padding:8px 12px; font-size:12px; color:var(--gris); }
+  .ped-resumen strong { color:var(--negro); font-size:15px; margin-left:4px; }
+  .ped-resumen .warn { border-color:#d69e2e; background:#fffaf0; } .ped-resumen .bad { border-color:#e53e3e; background:#fff5f5; }
+  .ped-filtros { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; }
+  .ped-filtros select, .ped-filtros input[type=text] { padding:9px 12px; border:1px solid var(--gris-claro); background:#fff; font-family:inherit; font-size:14px; }
+  .ped-filtros label { font-size:13px; color:var(--gris); display:flex; align-items:center; gap:6px; }
+  .etapa-badge { color:#fff; font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:3px 9px; border-radius:10px; white-space:nowrap; align-self:flex-start; }
+  .seg-badge { font-size:11px; background:var(--crema); border:1px solid var(--gris-claro); padding:2px 8px; border-radius:10px; color:var(--gris); }
+  .seg-badge.warn { background:#fffaf0; border-color:#d69e2e; color:#975a16; } .seg-badge.bad { background:#fff5f5; border-color:#e53e3e; color:#c53030; }
+  .match-row { display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--gris-claro); flex-wrap:wrap; }
+  .match-actions { display:flex; gap:6px; flex-wrap:wrap; }
+  .match-actions a { text-decoration:none; font-size:12px; padding:7px 12px; display:inline-block; }
+  .match-actions .btn-secondary, .match-actions .btn-gold { font-size:12px; padding:7px 12px; }
+  .nota-row { background:var(--crema); padding:8px 10px; margin-bottom:6px; font-size:13px; border-left:2px solid var(--oro); white-space:pre-wrap; }
+  .nota-meta { font-size:11px; color:var(--gris); margin-bottom:2px; }
+  .ag-dia { margin-bottom:22px; } .ag-dia-t { font-family:'Cormorant Garamond',serif; font-size:22px; text-transform:capitalize; margin-bottom:8px; } .ag-dia-t span { font-family:'DM Sans',sans-serif; font-size:12px; color:var(--gris); margin-left:8px; }
+  .ag-card { display:flex; gap:14px; background:#fff; border:1px solid var(--gris-claro); border-left:3px solid var(--oro); padding:12px 14px; margin-bottom:8px; flex-wrap:wrap; }
+  .ag-card.realizada { border-left-color:#2d6a4f; opacity:.8; } .ag-card.cancelada { border-left-color:#999; opacity:.6; }
+  .ag-hora { font-family:'Cormorant Garamond',serif; font-size:24px; min-width:62px; }
+  .ag-info { flex:1; min-width:180px; font-size:13px; } .ag-info strong { display:block; font-size:14px; margin-bottom:2px; }
+  .ag-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:flex-start; }
+  .ag-actions a, .ag-actions button { font-size:11px; padding:6px 10px; text-decoration:none; display:inline-block; }
 
   .pub-social-link { display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:14px;background:var(--crema);border:1px solid var(--gris-claro);color:var(--negro);text-decoration:none;font-size:14px;font-weight:600 }
   .pub-social-link:hover { background:#ece8e0 }
@@ -514,6 +577,28 @@
   </div>
   <div class="pub-grid" id="pub-grid">
     <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--gris-medio);font-size:14px">Cargando propiedades...</div>
+  </div>
+
+  <!-- Asistente virtual (solo si está configurado en Configuración) -->
+  <button id="chat-fab" class="chat-fab" onclick="abrirChat()" style="display:none" aria-label="Abrir el asistente virtual">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+    <span>Consultá</span>
+  </button>
+  <div id="chat-panel" class="chat-panel" role="dialog" aria-label="Asistente virtual" style="display:none">
+    <div class="chat-head">
+      <div><strong>Asistente virtual</strong><span>Respuestas con inteligencia artificial</span></div>
+      <button onclick="cerrarChat()" aria-label="Cerrar">×</button>
+    </div>
+    <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
+    <div class="chat-modos" id="chat-modos">
+      <button onclick="elegirModoChat('pedidos')">Busco comprar o alquilar</button>
+      <button onclick="elegirModoChat('captacion')">Quiero vender o alquilar mi propiedad</button>
+    </div>
+    <form class="chat-form" id="chat-form" onsubmit="enviarChat();return false" style="display:none">
+      <input type="text" id="chat-input" maxlength="1000" placeholder="Escribí tu mensaje…" autocomplete="off">
+      <button type="submit" id="chat-send">Enviar</button>
+    </form>
+    <div class="chat-foot">Un asesor de la inmobiliaria revisa tus datos y te contacta.</div>
   </div>
 
   <section class="contact" id="contacto-sec">
@@ -602,7 +687,10 @@
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="showPage('catalogo')">Catálogo</button>
     <button class="nav-tab" onclick="showPage('nueva')">Nueva Propiedad</button>
-    <button class="nav-tab" onclick="showPage('pedidos')">Pedidos</button>
+    <button class="nav-tab" onclick="showPage('pedidos')">Pedidos<span class="tab-badge badge-ped" style="display:none"></span></button>
+    <button class="nav-tab" onclick="showPage('agenda')">Agenda<span class="tab-badge badge-ag" style="display:none"></span></button>
+    <button class="nav-tab" onclick="showPage('captaciones')">Captaciones<span class="cap-badge" style="display:none"></span></button>
+    <button class="nav-tab" onclick="showPage('asistente')">✨ Asistente</button>
     <button class="nav-tab admin-only" onclick="showPage('usuarios')" style="display:none">Usuarios</button>
     <button class="nav-tab admin-only" onclick="showPage('informes')" style="display:none">Informes</button>
     <button class="nav-tab admin-only" onclick="showPage('configuracion')" style="display:none">⚙️ Configuración</button>
@@ -993,14 +1081,70 @@
       </div>
     </div>
 
+    <!-- AGENDA -->
+    <div class="page" id="page-agenda">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Agenda de visitas</div>
+          <div class="page-subtitle">Visitas a propiedades. Agregalas a Google Calendar o recordáselas al cliente por WhatsApp.</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <select onchange="_agFiltro=this.value;renderAgenda()" style="padding:9px 12px;border:1px solid var(--gris-claro);background:#fff;font-family:inherit">
+            <option value="proximas">Próximas</option><option value="atrasadas">Atrasadas</option><option value="historial">Historial</option>
+          </select>
+          <button class="btn-gold" onclick="abrirVisita()">+ Agendar visita</button>
+        </div>
+      </div>
+      <div id="ag-list"></div>
+    </div>
+
+    <!-- CAPTACIONES -->
+    <div class="page" id="page-captaciones">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Captaciones</div>
+          <div class="page-subtitle">Propiedades que dejaron los dueños en el chat y borradores del asistente. Revisalas y cargalas como propiedad.</div>
+        </div>
+        <select id="cap-filtro" onchange="_capFiltro=this.value;renderCaptaciones()" style="padding:9px 12px;border:1px solid var(--gris-claro);background:#fff;font-family:inherit">
+          <option value="activas">Por revisar</option><option value="cargada">Cargadas</option><option value="descartada">Descartadas</option><option value="todas">Todas</option>
+        </select>
+      </div>
+      <div class="properties-grid" id="cap-list"></div>
+    </div>
+
+    <!-- ASISTENTE -->
+    <div class="page" id="page-asistente">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Asistente</div>
+          <div class="page-subtitle">Consultá el catálogo, pedidos y captaciones, o pedile que cargue un borrador.</div>
+        </div>
+        <button class="btn-secondary" onclick="asisNuevo()">Nueva conversación</button>
+      </div>
+      <div class="asis-box">
+        <div class="chat-msgs" id="asis-msgs" aria-live="polite"></div>
+        <div class="asis-chips" id="asis-chips"></div>
+        <form class="chat-form" onsubmit="enviarAsis();return false">
+          <input type="text" id="asis-input" maxlength="1000" placeholder="Escribí tu consulta…" autocomplete="off">
+          <button type="submit" id="asis-send">Enviar</button>
+        </form>
+      </div>
+    </div>
+
     <!-- PEDIDOS -->
     <div class="page" id="page-pedidos">
       <div class="page-header">
         <div>
           <div class="page-title">Pedidos de Clientes</div>
-          <div class="page-subtitle">Búsquedas activas</div>
+          <div class="page-subtitle">Seguimiento de búsquedas: etapa, notas y coincidencias con el catálogo</div>
         </div>
         <button class="btn-gold" onclick="openPedidoModal()">+ Nuevo Pedido</button>
+      </div>
+      <div class="ped-resumen" id="ped-resumen"></div>
+      <div class="ped-filtros">
+        <select id="ped-f-etapa" onchange="pedFiltro()"><option value="activos">Activos</option><option value="todos">Todos</option><option value="nuevo">Nuevos</option><option value="contactado">Contactados</option><option value="visita">Con visita</option><option value="negociacion">En negociación</option><option value="cerrado">Cerrados</option><option value="perdido">Perdidos</option></select>
+        <input type="text" id="ped-f-q" placeholder="Buscar cliente, zona…" oninput="pedFiltro()">
+        <label><input type="checkbox" id="ped-f-seg" onchange="pedFiltro()"> Solo seguimiento de hoy y vencidos</label>
       </div>
       <div id="pedidos-list" class="properties-grid"></div>
     </div>
@@ -1071,6 +1215,11 @@
           <div class="field-group"><label>Dirección</label><input type="text" id="cfg-site-dir" placeholder="Ej: Av. Colón 000, Tandil"></div>
           <div class="field-group"><label>Horario de atención</label><input type="text" id="cfg-site-hor" placeholder="Ej: Lunes a viernes de 9 a 13 y de 16 a 19 hs"></div>
           <div class="field-group"><label>Instagram (link completo)</label><input type="url" id="cfg-site-ig" placeholder="https://www.instagram.com/usuario"></div>
+          <div class="form-row">
+            <div class="field-group"><label>Google Analytics (ID)</label><input type="text" id="cfg-site-ga" placeholder="G-XXXXXXXXXX" maxlength="20"></div>
+            <div class="field-group"><label>Pixel de Meta (ID)</label><input type="text" id="cfg-site-pixel" placeholder="Solo números" maxlength="20"></div>
+          </div>
+          <div class="field-group"><label>Dirección del asistente de IA (worker)</label><input type="url" id="cfg-site-agente" placeholder="https://franco-agentes.TU-USUARIO.workers.dev"><div style="font-size:11px;color:var(--gris);margin-top:4px">Se completa cuando publiques el worker. Si queda vacío, el chat no aparece en el sitio.</div></div>
           <button class="btn-gold" onclick="guardarConfigSitio()">Guardar datos</button>
         </div>
 
@@ -1358,6 +1507,55 @@
   <div id="lightbox-content"></div>
 </div>
 
+<!-- COINCIDENCIAS -->
+<div class="modal-overlay" id="modal-match">
+  <div class="modal" style="max-width:660px">
+    <div class="modal-header"><span class="modal-title" id="match-title">Coincidencias</span><button class="modal-close" onclick="closeModal('modal-match')">×</button></div>
+    <div class="modal-body" id="match-body"></div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-match')">Cerrar</button></div>
+  </div>
+</div>
+
+<!-- GESTIONAR PEDIDO -->
+<div class="modal-overlay" id="modal-gestion">
+  <div class="modal" style="max-width:580px">
+    <div class="modal-header"><span class="modal-title" id="g-titulo">Pedido</span><button class="modal-close" onclick="closeModal('modal-gestion')">×</button></div>
+    <div class="modal-body">
+      <div id="g-alert"></div>
+      <div class="form-row">
+        <div class="field-group"><label>Etapa</label><select id="g-etapa"></select></div>
+        <div class="field-group"><label>Próximo seguimiento</label><input type="date" id="g-seg">
+          <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="link-btn" onclick="segRapido(1)">Mañana</button><button type="button" class="link-btn" onclick="segRapido(3)">En 3 días</button><button type="button" class="link-btn" onclick="segRapido(7)">En 1 semana</button></div></div>
+      </div>
+      <div class="field-group"><label>Agregar nota</label><textarea id="g-nota" rows="3" placeholder="Ej: Lo llamé, prefiere ver casas el sábado."></textarea></div>
+      <div class="form-section-title">Historial</div>
+      <div id="g-historial" style="max-height:200px;overflow-y:auto"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-gestion')">Cancelar</button><button class="btn-gold" onclick="guardarGestion()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- AGENDAR VISITA -->
+<div class="modal-overlay" id="modal-visita">
+  <div class="modal" style="max-width:580px">
+    <div class="modal-header"><span class="modal-title">Agendar visita</span><button class="modal-close" onclick="closeModal('modal-visita')">×</button></div>
+    <div class="modal-body">
+      <div id="v-alert"></div>
+      <div class="form-row">
+        <div class="field-group"><label>Fecha *</label><input type="date" id="v-fecha"></div>
+        <div class="field-group"><label>Hora</label><input type="time" id="v-hora"></div>
+      </div>
+      <div class="field-group"><label>Propiedad</label><select id="v-prop"></select></div>
+      <div class="form-row">
+        <div class="field-group"><label>Cliente</label><input type="text" id="v-cliente" placeholder="Nombre" maxlength="80"></div>
+        <div class="field-group"><label>Teléfono o contacto</label><input type="text" id="v-contacto" placeholder="Ej: 2494 123456" maxlength="120"></div>
+      </div>
+      <div class="field-group"><label>Nota</label><input type="text" id="v-nota" placeholder="Ej: llevar llaves, encontrarse en la puerta" maxlength="400"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-visita')">Cancelar</button><button class="btn-gold" onclick="guardarVisita()">Agendar</button></div>
+  </div>
+</div>
+
 <!-- ============ FIREBASE ============ -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -1462,6 +1660,8 @@ function applyBrand() {
 let currentUser = null;
 let allProperties = [];
 let allPedidos = [];
+let allCaptaciones = [];
+let allVisitas = [];
 let pendingFiles = [];
 let editingPropertyId = null;
 let editingUserId = null;
@@ -1539,7 +1739,7 @@ async function onLoggedIn(user) {
 function onLoggedOut() {
   _unsubs.forEach(u => { try { u(); } catch (e) {} });
   _unsubs = [];
-  currentUser = null; allProperties = []; allPedidos = [];
+  currentUser = null; allProperties = []; allPedidos = []; allCaptaciones = []; allVisitas = [];
   const app = document.getElementById('app');
   if (app) app.style.display = 'none';
   document.getElementById('site').style.display = 'flex';
@@ -1683,8 +1883,19 @@ async function subscribeStaff() {
   const qd = fb.query(fb.collection(db, 'pedidos'), fb.orderBy('fecha', 'desc'));
   _unsubs.push(fb.onSnapshot(qd, snap => {
     allPedidos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    actualizarBadgesCRM();
     if (document.getElementById('page-pedidos').classList.contains('active')) renderPedidos();
   }, err => console.error('pedidos:', err)));
+
+  _unsubs.push(fb.onSnapshot(fb.collection(db, 'visitas'), snap => {
+    allVisitas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderAgenda();
+  }, err => console.error('visitas:', err)));
+
+  _unsubs.push(fb.onSnapshot(fb.collection(db, 'captaciones'), snap => {
+    allCaptaciones = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.fecha && b.fecha.toMillis ? b.fecha.toMillis() : b.fecha || '').localeCompare(String(a.fecha && a.fecha.toMillis ? a.fecha.toMillis() : a.fecha || ''), undefined, { numeric: true }));
+    renderCaptaciones();
+  }, err => console.error('captaciones:', err)));
 
   await loadConfig();
 }
@@ -1778,6 +1989,8 @@ async function loadPublicConfig() {
   }
   renderBanners((appConfig.banners && appConfig.banners.items) || []);
   renderContacto();
+  initChatWidget();
+  initAnalytics();
 }
 async function loadConfig() { await loadPublicConfig(); }
 
@@ -1788,7 +2001,7 @@ function wspLink(texto) { const n = wspNum(); return n ? 'https://wa.me/' + n + 
 function abrirWsp(texto) {
   const url = wspLink(texto);
   if (!url) { alert('El WhatsApp de la inmobiliaria todavía no está configurado.'); return; }
-  if (confirm('Vas a iniciar una conversación por WhatsApp. ¿Continuar?')) window.open(url, '_blank', 'noopener');
+  if (confirm('Vas a iniciar una conversación por WhatsApp. ¿Continuar?')) { trackEvt('contacto_whatsapp'); window.open(url, '_blank', 'noopener'); }
 }
 
 function renderContacto() {
@@ -1879,8 +2092,8 @@ function heroAuto() {
 // ═══════════════ PUBLICIDAD / BANNERS ═══════════════
 function bannersPorDefecto() {
   return [
-    { titulo: '¿Querés vender o alquilar tu propiedad?', texto: 'Tasación sin cargo y asesoramiento profesional.', boton: 'Consultanos', wsp: 'Hola! Quisiera tasar mi propiedad.' },
-    { titulo: '¿No encontrás lo que buscás?', texto: 'Contanos qué necesitás y te avisamos cuando aparezca.', boton: 'Dejá tu pedido', wsp: 'Hola! Estoy buscando una propiedad y quisiera dejar mi pedido.' }
+    { titulo: '¿Querés vender o alquilar tu propiedad?', texto: 'Tasación sin cargo y asesoramiento profesional.', boton: 'Consultanos', chat: 'captacion', wsp: 'Hola! Quisiera tasar mi propiedad.' },
+    { titulo: '¿No encontrás lo que buscás?', texto: 'Contanos qué necesitás y te avisamos cuando aparezca.', boton: 'Dejá tu pedido', chat: 'pedidos', wsp: 'Hola! Estoy buscando una propiedad y quisiera dejar mi pedido.' }
   ];
 }
 function renderBanners(items) {
@@ -1890,11 +2103,13 @@ function renderBanners(items) {
   sec.style.display = '';
   document.getElementById('ads-grid').innerHTML = lista.map((b, i) => {
     const img = b.imagen ? safeUrl(b.imagen) : '';
-    const link = b.link ? safeUrl(b.link) : (b.wsp ? wspLink(b.wsp) : '');
+    const usaChat = !!(b.chat && agentOk());
+    const link = usaChat ? '#' : (b.link ? safeUrl(b.link) : (b.wsp ? wspLink(b.wsp) : ''));
     const inner = `${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}
       <div class="ad-card-body"><h3>${esc(b.titulo)}</h3>${b.texto ? `<p>${esc(b.texto)}</p>` : ''}${link && b.boton ? `<span class="ad-link">${esc(b.boton)} →</span>` : ''}</div>`;
     const cls = 'ad-card' + (!img && i % 2 ? ' ad-light' : '');
-    return link ? `<a class="${cls}" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+    return usaChat ? `<a class="${cls}" href="#" data-chat="${esc(b.chat)}">${inner}</a>`
+      : link ? `<a class="${cls}" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
   }).join('');
 }
 
@@ -2049,10 +2264,13 @@ function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
-  const map = { catalogo:0, nueva:1, pedidos:2, usuarios:3, informes:4, configuracion:5 };
+  const map = { catalogo:0, nueva:1, pedidos:2, agenda:3, captaciones:4, asistente:5, usuarios:6, informes:7, configuracion:8 };
   const tabs = document.querySelectorAll('.nav-tab');
   if (tabs[map[name]]) tabs[map[name]].classList.add('active');
   if (name === 'pedidos') renderPedidos();
+  if (name === 'agenda') renderAgenda();
+  if (name === 'captaciones') renderCaptaciones();
+  if (name === 'asistente') initAsistente();
   if (name === 'usuarios') renderUsers();
   if (name === 'informes') generarInforme();
   if (name === 'configuracion') initConfigPage();
@@ -2290,6 +2508,7 @@ async function openDetail(id) {
     <div style="flex:1">${delBtn}</div>
     <button class="btn-secondary" onclick="copiarLinkPropiedad('${prop.id}', this)" title="Copiar link del catálogo público para compartir" style="border-color:#4a90a4;color:#4a90a4">🔗 Copiar link</button>
     <button class="btn-secondary" onclick="abrirQRProp('${esc(prop.id)}')" style="border-color:#4a90a4;color:#4a90a4">⬛ Crear QR</button>
+    <button class="btn-secondary" onclick="verPedidosDeProp('${prop.id}')" style="border-color:#2d6a4f;color:#2d6a4f">🔔 Pedidos que coinciden</button>
     <button class="btn-secondary" onclick="toggleEstado('${prop.id}')">${estadoLabel}</button>
     <button class="btn-secondary" onclick="abrirModalExport('${prop.id}')" style="border-color:var(--oro);color:#7a5c1e">📤 Exportar Ficha</button>
     ${editBtn}
@@ -2824,7 +3043,7 @@ async function saveProperty() {
         const fotos = await uploadFiles(docRef.id);
         await fb.updateDoc(fb.doc(db, 'properties', docRef.id), { fotos });
       }
-      showFormAlert('Propiedad guardada.', 'success');
+      showFormAlert('Propiedad guardada.', 'success'); capMarcarCargada(); avisarCoincidencias({ ...propData, id: docRef.id });
     }
     editingPropertyId = null;
     pendingFiles = [];
@@ -2978,36 +3197,6 @@ function toggleOtraInmo() {
 }
 
 // ── PEDIDOS ──
-function renderPedidos() {
-  const grid = document.getElementById('pedidos-list');
-  if (!allPedidos.length) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">📋</div><h3>Sin pedidos</h3><p>Agregá el primer pedido de un cliente.</p></div>`;
-    return;
-  }
-  grid.innerHTML = allPedidos.map(ped => `
-    <div class="property-card">
-      <div class="card-header">
-        <div style="flex:1">
-          <div style="display:flex;align-items:center;gap:8px">
-            <div class="card-tipo">${esc(ped.tipo||'Cualquier tipo')} · ${esc(ped.op)}</div>
-            ${ped.numero ? `<span style="font-size:10px;background:var(--azul,#1e3a5f);color:white;padding:1px 7px;border-radius:10px;letter-spacing:.05em;font-weight:600">#${ped.numero}</span>` : ''}
-          </div>
-          <div class="card-title">${esc(ped.zona||'Zona no especificada')}</div>
-        </div>
-        <div style="font-size:18px">📋</div>
-      </div>
-      <div class="card-body">
-        <div class="card-precio">${ped.precio ? ped.moneda+' '+Number(ped.precio).toLocaleString('es-AR') : 'Sin tope'}</div>
-        <div class="card-desc">${esc(ped.desc)}</div>
-        ${ped.contacto?`<div style="margin-top:8px;font-size:12px;color:var(--gris)">📞 ${esc(ped.contacto)}</div>`:''}
-      </div>
-      <div class="card-footer">
-        <span>${fmtDate(ped.fecha)}</span>
-        ${currentUser?.rol==='admin'?`<button class="btn-danger" onclick="deletePedido('${ped.id}')" style="font-size:11px;padding:4px 10px">Eliminar</button>`:''}
-      </div>
-    </div>`).join('');
-}
-
 function openPedidoModal() {
   ['ped-tipo','ped-op','ped-zona','ped-precio','ped-moneda','ped-desc','ped-contacto'].forEach(id => {
     const el = document.getElementById(id); if(el) el.value = el.tagName==='SELECT'?el.options[0]?.value||'':'';
@@ -3027,6 +3216,7 @@ async function savePedido() {
     desc,
     contacto: document.getElementById('ped-contacto').value.trim(),
     fecha: fb.serverTimestamp(),
+    etapa: 'nuevo', origen: 'panel', ultimaActividad: fb.serverTimestamp(),
     numero: await getNextNumero('ped_counter'),
   });
   closeModal('modal-pedido');
@@ -3441,6 +3631,9 @@ function initConfigPage() {
   document.getElementById('cfg-site-dir').value = s.direccion || '';
   document.getElementById('cfg-site-hor').value = s.horario || '';
   document.getElementById('cfg-site-ig').value = s.instagram || '';
+  document.getElementById('cfg-site-agente').value = s.agenteUrl || '';
+  document.getElementById('cfg-site-ga').value = s.ga || '';
+  document.getElementById('cfg-site-pixel').value = s.pixel || '';
   renderBannersAdmin();
 }
 
@@ -3464,13 +3657,19 @@ async function guardarConfigSitio() {
   const data = {
     direccion: document.getElementById('cfg-site-dir').value.trim(),
     horario: document.getElementById('cfg-site-hor').value.trim(),
-    instagram: document.getElementById('cfg-site-ig').value.trim()
+    instagram: document.getElementById('cfg-site-ig').value.trim(),
+    agenteUrl: document.getElementById('cfg-site-agente').value.trim().replace(/\/+$/, ''),
+    ga: document.getElementById('cfg-site-ga').value.trim().toUpperCase(),
+    pixel: document.getElementById('cfg-site-pixel').value.trim()
   };
   const el = document.getElementById('cfg-site-alert');
   if (data.instagram && !safeUrl(data.instagram)) { el.innerHTML = '<div class="alert alert-error">El link de Instagram debe empezar con https://</div>'; return; }
+  if (data.ga && !/^G-[A-Z0-9]{4,15}$/.test(data.ga)) { el.innerHTML = '<div class="alert alert-error">El ID de Google Analytics tiene el formato G-XXXXXXXXXX.</div>'; return; }
+  if (data.pixel && !/^\d{8,20}$/.test(data.pixel)) { el.innerHTML = '<div class="alert alert-error">El ID del Pixel de Meta son solo números.</div>'; return; }
+  if (data.agenteUrl && !/^https:\/\//.test(data.agenteUrl)) { el.innerHTML = '<div class="alert alert-error">La dirección del asistente debe empezar con https://</div>'; return; }
   try {
     await fb.setDoc(fb.doc(db, 'config', 'site'), data);
-    appConfig.site = data; renderContacto();
+    appConfig.site = data; renderContacto(); initChatWidget(); renderBanners((appConfig.banners && appConfig.banners.items) || []);
     el.innerHTML = '<div class="alert alert-success">Datos guardados.</div>';
     setTimeout(() => { el.innerHTML = ''; }, 3000);
   } catch (e) { el.innerHTML = '<div class="alert alert-error">Error: ' + esc(e.message) + '</div>'; }
@@ -3566,6 +3765,518 @@ function descargarQR() {
   else if (img) link.href = img.src;
   else { alert('No se pudo generar el QR para descargar.'); return; }
   link.click();
+}
+
+// ═══════════════ ASISTENTE DE IA ═══════════════
+// El "cerebro" vive en el Worker de Cloudflare. Acá solo está la pantalla de chat.
+function agentUrl() { return String((appConfig.site && appConfig.site.agenteUrl) || '').replace(/\/+$/, ''); }
+function agentOk() { return /^https:\/\//.test(agentUrl()); }
+
+function chatLinkify(t) {
+  return esc(t).replace(/https?:\/\/[^\s<]+/g, u => {
+    const clean = u.replace(/[.,;:!?)]+$/, ''); const tail = u.slice(clean.length);
+    const href = clean.replace(/&amp;/g, '&');
+    return safeUrl(href) ? `<a href="${esc(safeUrl(href))}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}` : u;
+  });
+}
+function chatPush(boxId, cls, text, html) {
+  const box = document.getElementById(boxId); if (!box) return null;
+  const d = document.createElement('div'); d.className = cls;
+  if (html) d.innerHTML = text; else d.textContent = text;
+  box.appendChild(d); box.scrollTop = box.scrollHeight; return d;
+}
+async function chatPost(path, body, token) {
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 60000);
+  try {
+    const r = await fetch(agentUrl() + path, {
+      method: 'POST', signal: ctl.signal,
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+      body: JSON.stringify(body),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Error ' + r.status);
+    return d;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('El asistente tardó demasiado. Probá de nuevo.');
+    if (e instanceof TypeError) throw new Error('No se pudo conectar con el asistente.');
+    throw e;
+  } finally { clearTimeout(to); }
+}
+
+// ───── Chat público (clientes) ─────
+const _chat = { modo: null, msgs: [], busy: false };
+const _SALUDO = {
+  pedidos: '¡Hola! Soy el asistente virtual de la inmobiliaria. Contame qué estás buscando: ¿comprar o alquilar, qué tipo de propiedad y en qué zona?',
+  captacion: '¡Hola! Soy el asistente virtual de la inmobiliaria. Contame sobre tu propiedad: ¿querés venderla o alquilarla, y qué tipo de propiedad es?',
+};
+function initChatWidget() {
+  const fab = document.getElementById('chat-fab'); if (!fab) return;
+  fab.style.display = agentOk() ? '' : 'none';
+  if (!agentOk()) cerrarChat();
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-chat]');
+  if (a) { e.preventDefault(); abrirChat(a.getAttribute('data-chat')); }
+});
+function abrirChat(modo) {
+  if (!agentOk()) return;
+  trackEvt('abrir_chat');
+  document.getElementById('chat-panel').style.display = 'flex';
+  document.getElementById('chat-fab').style.display = 'none';
+  if (modo === 'pedidos' || modo === 'captacion') { if (_chat.modo !== modo) { _chat.modo = null; } elegirModoChat(modo); }
+  else if (!_chat.modo) mostrarElegirModo();
+  setTimeout(() => { const i = document.getElementById('chat-input'); if (i && i.offsetParent) i.focus(); }, 50);
+}
+function cerrarChat() {
+  const p = document.getElementById('chat-panel'); if (p) p.style.display = 'none';
+  const f = document.getElementById('chat-fab'); if (f && agentOk()) f.style.display = '';
+}
+function mostrarElegirModo() {
+  document.getElementById('chat-msgs').innerHTML = '';
+  chatPush('chat-msgs', 'cb-msg cb-bot', '¡Hola! Soy el asistente virtual. ¿En qué te puedo ayudar?');
+  document.getElementById('chat-modos').style.display = '';
+  document.getElementById('chat-form').style.display = 'none';
+}
+function elegirModoChat(modo) {
+  if (_chat.modo === modo && _chat.msgs.length) {          // retomar conversación
+    document.getElementById('chat-modos').style.display = 'none';
+    document.getElementById('chat-form').style.display = '';
+    return;
+  }
+  _chat.modo = modo; _chat.msgs = []; _chat.busy = false;
+  document.getElementById('chat-msgs').innerHTML = '';
+  chatPush('chat-msgs', 'cb-msg cb-bot', _SALUDO[modo]);
+  document.getElementById('chat-modos').style.display = 'none';
+  document.getElementById('chat-form').style.display = '';
+  const i = document.getElementById('chat-input'); if (i) i.focus();
+}
+async function enviarChat() {
+  if (_chat.busy || !_chat.modo) return;
+  const inp = document.getElementById('chat-input'); const txt = inp.value.trim(); if (!txt) return;
+  inp.value = ''; _chat.busy = true; document.getElementById('chat-send').disabled = true;
+  _chat.msgs.push({ role: 'user', content: txt });
+  chatPush('chat-msgs', 'cb-msg cb-user', txt);
+  const typing = chatPush('chat-msgs', 'cb-msg cb-bot cb-typing', 'Escribiendo…');
+  try {
+    const d = await chatPost('/chat', { modo: _chat.modo, messages: _chat.msgs.slice(-20) });
+    typing.remove();
+    _chat.msgs.push({ role: 'assistant', content: d.reply });
+    chatPush('chat-msgs', 'cb-msg cb-bot', chatLinkify(d.reply), true);
+    (d.acciones || []).forEach(a => {
+      if (a.tipo === 'pedido' || a.tipo === 'captacion') chatPush('chat-msgs', 'cb-note', '✓ Registramos tus datos. Un asesor te va a contactar.');
+    });
+  } catch (e) {
+    typing.remove(); _chat.msgs.pop();
+    chatPush('chat-msgs', 'cb-msg cb-bot', e.message || 'No pude responder. Probá de nuevo.');
+  }
+  _chat.busy = false; document.getElementById('chat-send').disabled = false; inp.focus();
+}
+
+// ───── Asistente interno (panel del equipo) ─────
+const _asis = { msgs: [], busy: false };
+const _ASIS_EJEMPLOS = ['¿Qué pedidos entraron esta semana?', '¿Qué captaciones están pendientes?', 'Buscame casas en venta hasta USD 150.000', 'Cargá un borrador: casa en venta en Lunghi 2500'];
+function initAsistente() {
+  const chips = document.getElementById('asis-chips');
+  chips.innerHTML = _ASIS_EJEMPLOS.map((t, i) => `<button data-i="${i}">${esc(t)}</button>`).join('');
+  chips.onclick = e => { const b = e.target.closest('button'); if (b) { document.getElementById('asis-input').value = _ASIS_EJEMPLOS[+b.dataset.i]; enviarAsis(); } };
+  if (!document.getElementById('asis-msgs').children.length) asisNuevo();
+  if (!agentOk()) chatPush('asis-msgs', 'cb-msg cb-bot', 'Todavía no está conectado el asistente. Un administrador tiene que cargar su dirección en Configuración → Datos del sitio.');
+}
+function asisNuevo() {
+  _asis.msgs = []; _asis.busy = false;
+  document.getElementById('asis-msgs').innerHTML = '';
+  chatPush('asis-msgs', 'cb-msg cb-bot', 'Hola, soy el asistente interno. Puedo buscar propiedades, resumir pedidos y captaciones, registrar un pedido o dejar un borrador de propiedad para que lo revisen.');
+}
+async function enviarAsis() {
+  if (_asis.busy) return;
+  const inp = document.getElementById('asis-input'); const txt = inp.value.trim(); if (!txt) return;
+  if (!agentOk()) { chatPush('asis-msgs', 'cb-msg cb-bot', 'El asistente todavía no está configurado.'); return; }
+  inp.value = ''; _asis.busy = true; document.getElementById('asis-send').disabled = true;
+  _asis.msgs.push({ role: 'user', content: txt });
+  chatPush('asis-msgs', 'cb-msg cb-user', txt);
+  const typing = chatPush('asis-msgs', 'cb-msg cb-bot cb-typing', 'Pensando…');
+  try {
+    const token = await auth.currentUser.getIdToken();
+    const d = await chatPost('/staff/chat', { messages: _asis.msgs.slice(-20) }, token);
+    typing.remove();
+    _asis.msgs.push({ role: 'assistant', content: d.reply });
+    chatPush('asis-msgs', 'cb-msg cb-bot', chatLinkify(d.reply), true);
+    (d.acciones || []).forEach(a => {
+      if (a.tipo === 'borrador') chatPush('asis-msgs', 'cb-note', '✓ Borrador creado: lo ves en la pestaña Captaciones.');
+      if (a.tipo === 'pedido') chatPush('asis-msgs', 'cb-note', '✓ Pedido #' + esc(String(a.numero)) + ' registrado.');
+    });
+  } catch (e) {
+    typing.remove(); _asis.msgs.pop();
+    chatPush('asis-msgs', 'cb-msg cb-bot', e.message || 'No pude responder.');
+  }
+  _asis.busy = false; document.getElementById('asis-send').disabled = false; inp.focus();
+}
+
+// ───── Captaciones (bandeja de borradores) ─────
+let _capFiltro = 'activas';
+function _capEstado(c) { return c.estado || 'pendiente'; }
+function _fmtFecha(f) {
+  const d = f && f.toDate ? f.toDate() : (f ? new Date(f) : null);
+  return d && !isNaN(d) ? d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+}
+function renderCaptaciones() {
+  const pend = allCaptaciones.filter(c => _capEstado(c) === 'pendiente').length;
+  document.querySelectorAll('.cap-badge').forEach(b => { b.textContent = pend; b.style.display = pend ? '' : 'none'; });
+  const cont = document.getElementById('cap-list'); if (!cont) return;
+  const lista = allCaptaciones.filter(c => {
+    const e = _capEstado(c);
+    return _capFiltro === 'todas' || (_capFiltro === 'activas' ? (e === 'pendiente' || e === 'en_proceso') : e === _capFiltro);
+  });
+  if (!lista.length) { cont.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">📥</div><h3>Sin captaciones</h3><p>Acá llegan las propiedades que dejan los dueños en el chat y los borradores del asistente.</p></div>'; return; }
+  const ETQ = { pendiente: 'Pendiente', en_proceso: 'En carga', cargada: 'Cargada', descartada: 'Descartada' };
+  const ORI = { 'agente-web': 'Chat web', equipo: 'Equipo' };
+  cont.innerHTML = lista.map(c => {
+    const e = _capEstado(c);
+    const precio = c.precio ? (c.moneda || '') + ' ' + Number(c.precio).toLocaleString('es-AR') : 'Sin precio';
+    return `<div class="property-card">
+      <div class="card-header"><div style="flex:1">
+        <div class="card-tipo">${esc(c.tipo || '')} · ${esc(c.op || '')}</div>
+        <div class="card-title">${esc(c.ubic || 'Sin ubicación')}</div></div>
+        <span class="tag ${e === 'pendiente' ? 'tag-disp' : 'tag-vendido'}">${esc(ETQ[e] || e)}</span></div>
+      <div class="card-body">
+        <div class="card-precio">${esc(precio)}</div>
+        ${c.desc ? `<div class="card-desc">${esc(c.desc)}</div>` : ''}
+        <div style="margin-top:8px;font-size:12px;color:var(--gris)">👤 ${esc([c.nombre, c.contacto].filter(Boolean).join(' · ') || 'Sin datos de contacto')}</div>
+        ${c.horario ? `<div style="font-size:12px;color:var(--gris)">🕒 ${esc(c.horario)}</div>` : ''}
+      </div>
+      <div class="card-footer" style="flex-wrap:wrap;gap:6px">
+        <span>${esc(_fmtFecha(c.fecha))} · ${esc(ORI[c.origen] || c.origen || '')}</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap">
+          ${(e === 'pendiente' || e === 'en_proceso') ? `<button class="btn-gold" style="font-size:11px;padding:5px 10px" onclick="capCargar('${esc(c.id)}')">Cargar como propiedad</button>` : ''}
+          ${(e === 'pendiente' || e === 'en_proceso') ? `<button class="btn-secondary" style="font-size:11px;padding:5px 10px" onclick="capEstado('${esc(c.id)}','descartada')">Descartar</button>` : ''}
+          ${e === 'descartada' ? `<button class="btn-secondary" style="font-size:11px;padding:5px 10px" onclick="capEstado('${esc(c.id)}','pendiente')">Reabrir</button>` : ''}
+          ${currentUser && currentUser.rol === 'admin' && (e === 'descartada' || e === 'cargada') ? `<button class="btn-danger" style="font-size:11px;padding:5px 10px" onclick="capEliminar('${esc(c.id)}')">Eliminar</button>` : ''}
+        </span></div></div>`;
+  }).join('');
+}
+async function capEstado(id, estado) {
+  try { await fb.updateDoc(fb.doc(db, 'captaciones', id), { estado }); } catch (e) { alert('No se pudo actualizar: ' + (e.code || e.message)); }
+}
+async function capEliminar(id) {
+  if (!confirm('¿Eliminar esta captación?')) return;
+  try { await fb.deleteDoc(fb.doc(db, 'captaciones', id)); } catch (e) { alert('No se pudo eliminar: ' + (e.code || e.message)); }
+}
+function _setSelect(id, valor) {
+  const el = document.getElementById(id); if (!el || !valor) return;
+  const v = String(valor).toLowerCase();
+  const o = [...el.options].find(x => x.value.toLowerCase() === v || x.text.toLowerCase() === v);
+  if (o) el.value = o.value;
+}
+function capCargar(id) {
+  const c = allCaptaciones.find(x => x.id === id); if (!c) return;
+  editingPropertyId = null;
+  showPage('nueva');
+  _setSelect('f-prop-tipo', c.tipo); _setSelect('f-prop-op', c.op);
+  if (typeof toggleDynamicFields === 'function') toggleDynamicFields();
+  const set = (i, v) => { const el = document.getElementById(i); if (el) el.value = v || ''; };
+  set('f-prop-ubic', c.ubic); set('f-prop-precio', c.precio); _setSelect('f-prop-moneda', c.moneda);
+  set('f-prop-desc', c.desc); set('f-prop-contacto', [c.nombre, c.contacto].filter(Boolean).join(' · '));
+  document.getElementById('form-page-title').textContent = 'Nueva propiedad (desde captación)';
+  window._capPend = id;
+  if (_capEstado(c) === 'pendiente') capEstado(id, 'en_proceso');
+}
+function capMarcarCargada() {
+  if (!window._capPend) return;
+  const id = window._capPend; window._capPend = null;
+  capEstado(id, 'cargada');
+}
+
+// ═══════════════ CRM: COINCIDENCIAS · PEDIDOS CON SEGUIMIENTO · AGENDA ═══════════════
+const ETAPAS = [['nuevo', 'Nuevo'], ['contactado', 'Contactado'], ['visita', 'Visita'], ['negociacion', 'Negociación'], ['cerrado', 'Cerrado'], ['perdido', 'Perdido']];
+const _ETAPA_COLOR = { nuevo: '#1e5f8b', contactado: '#7a5c1e', visita: '#6b3fa0', negociacion: '#b36b00', cerrado: '#2d6a4f', perdido: '#8a8a8a' };
+
+// ───── utilidades ─────
+function _n(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function _num(v) { return Number(String(v == null ? '' : v).replace(/[^\d]/g, '')) || 0; }
+function _ms(f) { if (!f) return 0; if (f.toMillis) return f.toMillis(); const t = typeof f === 'number' ? f : Date.parse(f); return isNaN(t) ? 0 : t; }
+const _p2 = n => String(n).padStart(2, '0');
+function hoyStr(d) { d = d || new Date(); return d.getFullYear() + '-' + _p2(d.getMonth() + 1) + '-' + _p2(d.getDate()); }
+function _fmtDia(s) { const [y, m, d] = String(s).split('-'); return d && m ? `${d}/${m}/${y}` : s; }
+function _precioProp(p) { const n = _num(p.precio); return n ? (p.moneda || '') + ' ' + n.toLocaleString('es-AR') : 'Consultar'; }
+function waNum(texto) {
+  const m = String(texto || '').match(/\+?\d[\d\s\-().]{6,}\d/); if (!m) return '';
+  let d = m[0].replace(/\D/g, '').replace(/^0+/, '');
+  if (d.startsWith('54')) return d;
+  if (d.length === 10) return '549' + d;
+  return '';
+}
+function _nombreDe(contacto) {
+  const t = String(contacto || '').split(/[·,]/)[0].trim();
+  return /\d{5,}/.test(t) ? '' : t;
+}
+function linkPublicoProp(id) { return window.location.origin + window.location.pathname + '?propiedad=' + encodeURIComponent(id); }
+function waLinkProp(ped, p) {
+  const n = waNum(ped.contacto); if (!n) return '';
+  const nombre = _nombreDe(ped.contacto);
+  const txt = `Hola${nombre ? ' ' + nombre : ''}! Te paso una propiedad que puede interesarte: ${p.tipo || ''} en ${p.ubic || ''} (${_precioProp(p)}). Podés verla acá: ${linkPublicoProp(p.id)}`;
+  return 'https://wa.me/' + n + '?text=' + encodeURIComponent(txt);
+}
+let _toastT = null;
+function toastCRM(html) {
+  let t = document.getElementById('crm-toast');
+  if (!t) { t = document.createElement('div'); t.id = 'crm-toast'; document.body.appendChild(t); }
+  t.innerHTML = html; t.classList.add('show'); clearTimeout(_toastT); _toastT = setTimeout(() => t.classList.remove('show'), 12000);
+}
+
+// ───── coincidencias ─────
+function matchPedProp(ped, p) {
+  if (!p || p.eliminado || p.estado !== 'disponible') return false;
+  const qop = _n(ped.op);
+  if (qop && qop !== 'indistinto' && !_n(p.op).includes(qop)) return false;
+  if (ped.tipo && _n(p.tipo) !== _n(ped.tipo)) return false;
+  if (ped.zona) {
+    const ws = _n(ped.zona).split(/[\s,;\/]+/).filter(w => w.length > 2);
+    const blob = _n((p.ubic || '') + ' ' + (p.desc || ''));
+    if (ws.length && !ws.some(w => blob.includes(w))) return false;
+  }
+  const max = _num(ped.precio), pr = _num(p.precio);
+  if (max && pr && (ped.moneda || 'USD') === (p.moneda || 'USD') && pr > max) return false;
+  return true;
+}
+const _pedActivo = p => { const e = p.etapa || 'nuevo'; return e !== 'cerrado' && e !== 'perdido'; };
+const propsDePedido = ped => allProperties.filter(p => matchPedProp(ped, p));
+const pedidosDeProp = p => allPedidos.filter(ped => _pedActivo(ped) && matchPedProp(ped, p));
+
+function verCoincidencias(pedId) {
+  const ped = allPedidos.find(x => x.id === pedId); if (!ped) return;
+  const lista = propsDePedido(ped);
+  document.getElementById('match-title').textContent = 'Propiedades que coinciden';
+  document.getElementById('match-body').innerHTML =
+    `<div class="tag-info" style="margin-bottom:14px">Pedido de <strong>${esc(ped.contacto || 'cliente')}</strong>: ${esc(ped.tipo || 'cualquier tipo')} · ${esc(ped.op || '')}${ped.zona ? ' · ' + esc(ped.zona) : ''}${ped.precio ? ' · hasta ' + esc((ped.moneda || '') + ' ' + _num(ped.precio).toLocaleString('es-AR')) : ''}</div>` +
+    (lista.length ? lista.map(p => {
+      const wa = waLinkProp(ped, p);
+      return `<div class="match-row">
+        <div style="flex:1;min-width:0"><strong>${esc(p.tipo || '')} · ${esc(p.op || '')}</strong>${p.inmo ? ' <span class="tag tag-vendido">Otra inmob.</span>' : ''}<div style="font-size:13px">${esc(p.ubic || '')}</div><div style="font-size:12px;color:var(--gris)">${esc(_precioProp(p))}</div></div>
+        <div class="match-actions">
+          <button class="btn-secondary" onclick="closeModal('modal-match');openDetail('${esc(p.id)}')">Ver</button>
+          ${wa ? `<a class="btn-gold" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>` : ''}
+          <button class="btn-secondary" onclick="closeModal('modal-match');abrirVisita({pedidoId:'${esc(ped.id)}',propId:'${esc(p.id)}',cliente:${esc(JSON.stringify(_nombreDe(ped.contacto)))},contacto:${esc(JSON.stringify(ped.contacto || ''))}})">Agendar visita</button>
+        </div></div>`;
+    }).join('') : '<div class="empty-state" style="padding:24px"><h3>Sin coincidencias por ahora</h3><p>Cuando cargues una propiedad que encaje, te avisamos.</p></div>');
+  document.getElementById('modal-match').classList.add('open');
+}
+function verPedidosDeProp(propId) {
+  const p = allProperties.find(x => x.id === propId); if (!p) return;
+  const lista = pedidosDeProp(p);
+  document.getElementById('match-title').textContent = 'Pedidos que coinciden';
+  document.getElementById('match-body').innerHTML =
+    `<div class="tag-info" style="margin-bottom:14px"><strong>${esc(p.tipo || '')} · ${esc(p.op || '')}</strong> — ${esc(p.ubic || '')} (${esc(_precioProp(p))})</div>` +
+    (lista.length ? lista.map(ped => {
+      const wa = waLinkProp(ped, p);
+      return `<div class="match-row">
+        <div style="flex:1;min-width:0"><strong>${esc(ped.contacto || 'Cliente')}</strong><div style="font-size:13px">${esc(ped.tipo || 'Cualquier tipo')} · ${esc(ped.op || '')}${ped.zona ? ' · ' + esc(ped.zona) : ''}</div><div style="font-size:12px;color:var(--gris)">${ped.precio ? 'Hasta ' + esc((ped.moneda || '') + ' ' + _num(ped.precio).toLocaleString('es-AR')) : 'Sin tope'}</div></div>
+        <div class="match-actions">
+          ${wa ? `<a class="btn-gold" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>` : ''}
+          <button class="btn-secondary" onclick="closeModal('modal-match');abrirGestion('${esc(ped.id)}')">Gestionar</button>
+        </div></div>`;
+    }).join('') : '<div class="empty-state" style="padding:24px"><h3>Ningún pedido activo coincide</h3><p>Los pedidos nuevos que encajen van a aparecer acá.</p></div>');
+  document.getElementById('modal-match').classList.add('open');
+}
+function avisarCoincidencias(prop) {
+  const n = pedidosDeProp(prop).length; if (!n) return;
+  toastCRM(`🔔 La propiedad nueva coincide con <strong>${n}</strong> pedido${n > 1 ? 's' : ''} activo${n > 1 ? 's' : ''}. <a href="#" onclick="verPedidosDeProp('${esc(prop.id)}');return false">Ver</a>`);
+}
+
+// ───── Pedidos con etapas, notas y seguimiento ─────
+function _pedInfo(p) {
+  const etapa = p.etapa || 'nuevo', activo = _pedActivo(p), hoy = hoyStr(), seg = p.seguimiento || '';
+  const ult = _ms(p.ultimaActividad) || _ms(p.fecha);
+  return { etapa, activo, vencido: !!(activo && seg && seg < hoy), hoy: !!(activo && seg === hoy), inactivo: !!(activo && !seg && ult && Date.now() - ult > 7 * 864e5) };
+}
+function actualizarBadgesCRM() {
+  const urg = allPedidos.filter(p => { const i = _pedInfo(p); return i.vencido || i.hoy; }).length;
+  document.querySelectorAll('.badge-ped').forEach(b => { b.textContent = urg; b.style.display = urg ? '' : 'none'; });
+  const hoy = hoyStr();
+  const v = allVisitas.filter(x => x.fecha === hoy && (x.estado || 'programada') === 'programada').length;
+  document.querySelectorAll('.badge-ag').forEach(b => { b.textContent = v; b.style.display = v ? '' : 'none'; });
+}
+let _pedF = { etapa: 'activos', q: '', seg: false };
+function renderPedidos() {
+  actualizarBadgesCRM();
+  const grid = document.getElementById('pedidos-list'); if (!grid) return;
+  const infos = allPedidos.map(p => ({ p, i: _pedInfo(p) }));
+  const cuenta = f => infos.filter(f).length;
+  document.getElementById('ped-resumen').innerHTML =
+    `<span>Activos <strong>${cuenta(x => x.i.activo)}</strong></span><span>Nuevos <strong>${cuenta(x => x.i.etapa === 'nuevo')}</strong></span><span class="${cuenta(x => x.i.hoy) ? 'warn' : ''}">Para hoy <strong>${cuenta(x => x.i.hoy)}</strong></span><span class="${cuenta(x => x.i.vencido) ? 'bad' : ''}">Vencidos <strong>${cuenta(x => x.i.vencido)}</strong></span><span>Sin movimiento <strong>${cuenta(x => x.i.inactivo)}</strong></span>`;
+  const q = _n(_pedF.q);
+  const lista = infos.filter(({ p, i }) => {
+    if (_pedF.etapa === 'activos' ? !i.activo : (_pedF.etapa !== 'todos' && i.etapa !== _pedF.etapa)) return false;
+    if (_pedF.seg && !(i.vencido || i.hoy)) return false;
+    if (q && !_n([p.contacto, p.zona, p.tipo, p.desc, p.numero].join(' ')).includes(q)) return false;
+    return true;
+  });
+  if (!lista.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">📋</div><h3>Sin pedidos</h3><p>No hay pedidos con estos filtros.</p></div>'; return; }
+  const ORI = { 'agente-web': 'Chat web', 'agente-interno': 'Asistente', panel: 'Panel' };
+  grid.innerHTML = lista.map(({ p: ped, i }) => {
+    const nm = propsDePedido(ped).length;
+    const segTxt = ped.seguimiento ? `<span class="seg-badge ${i.vencido ? 'bad' : i.hoy ? 'warn' : ''}">📅 ${i.vencido ? 'Vencido · ' : i.hoy ? 'Hoy · ' : ''}${esc(_fmtDia(ped.seguimiento))}</span>` : '';
+    const notas = (ped.notas || []);
+    return `<div class="property-card">
+      <div class="card-header"><div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="card-tipo">${esc(ped.tipo || 'Cualquier tipo')} · ${esc(ped.op || '')}</div>
+          ${ped.numero ? `<span style="font-size:10px;background:var(--azul,#1e3a5f);color:white;padding:1px 7px;border-radius:10px;letter-spacing:.05em;font-weight:600">#${esc(String(ped.numero))}</span>` : ''}
+        </div>
+        <div class="card-title">${esc(ped.zona || 'Zona no especificada')}</div></div>
+        <span class="etapa-badge" style="background:${_ETAPA_COLOR[i.etapa] || '#555'}">${esc((ETAPAS.find(e => e[0] === i.etapa) || [0, i.etapa])[1])}</span></div>
+      <div class="card-body">
+        <div class="card-precio">${ped.precio ? esc((ped.moneda || '') + ' ' + _num(ped.precio).toLocaleString('es-AR')) : 'Sin tope'}</div>
+        <div class="card-desc">${esc(ped.desc || '')}</div>
+        ${ped.contacto ? `<div style="margin-top:8px;font-size:12px;color:var(--gris)">📞 ${esc(ped.contacto)}</div>` : ''}
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${segTxt}${i.inactivo ? '<span class="seg-badge warn">⏳ Sin movimiento (+7 días)</span>' : ''}${ped.origen && ORI[ped.origen] ? `<span class="seg-badge">${esc(ORI[ped.origen])}</span>` : ''}</div>
+        ${notas.length ? `<div style="margin-top:8px;font-size:12px;color:var(--gris);border-left:2px solid var(--oro);padding-left:8px">${esc(notas[notas.length - 1].t)}</div>` : ''}
+      </div>
+      <div class="card-footer" style="flex-wrap:wrap;gap:6px">
+        <span>${esc(_fmtFecha(ped.fecha))}</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-secondary" style="font-size:11px;padding:5px 10px;${nm ? 'border-color:#2d6a4f;color:#2d6a4f' : ''}" onclick="verCoincidencias('${esc(ped.id)}')">🏠 Coincidencias (${nm})</button>
+          <button class="btn-secondary" style="font-size:11px;padding:5px 10px" onclick="abrirVisita({pedidoId:'${esc(ped.id)}',cliente:${esc(JSON.stringify(_nombreDe(ped.contacto)))},contacto:${esc(JSON.stringify(ped.contacto || ''))}})">📅 Agendar visita</button>
+          <button class="btn-gold" style="font-size:11px;padding:5px 10px" onclick="abrirGestion('${esc(ped.id)}')">Gestionar</button>
+          ${currentUser && currentUser.rol === 'admin' ? `<button class="btn-danger" style="font-size:11px;padding:5px 10px" onclick="deletePedido('${esc(ped.id)}')">Eliminar</button>` : ''}
+        </span></div></div>`;
+  }).join('');
+}
+function pedFiltro() {
+  _pedF = { etapa: document.getElementById('ped-f-etapa').value, q: document.getElementById('ped-f-q').value, seg: document.getElementById('ped-f-seg').checked };
+  renderPedidos();
+}
+let _gestionId = null;
+function abrirGestion(id) {
+  const ped = allPedidos.find(x => x.id === id); if (!ped) return;
+  _gestionId = id;
+  document.getElementById('g-titulo').textContent = (ped.contacto || 'Cliente') + (ped.numero ? '  ·  #' + ped.numero : '');
+  document.getElementById('g-etapa').innerHTML = ETAPAS.map(e => `<option value="${e[0]}">${e[1]}</option>`).join('');
+  document.getElementById('g-etapa').value = ped.etapa || 'nuevo';
+  document.getElementById('g-seg').value = ped.seguimiento || '';
+  document.getElementById('g-nota').value = '';
+  document.getElementById('g-alert').innerHTML = '';
+  const notas = (ped.notas || []).slice().reverse();
+  document.getElementById('g-historial').innerHTML = notas.length ? notas.map(n => `<div class="nota-row"><div class="nota-meta">${esc(new Date(n.at).toLocaleDateString('es-AR'))} · ${esc(n.by || '')}</div>${esc(n.t)}</div>`).join('') : '<div class="tag-info">Todavía no hay notas.</div>';
+  document.getElementById('modal-gestion').classList.add('open');
+}
+function segRapido(dias) { document.getElementById('g-seg').value = hoyStr(new Date(Date.now() + dias * 864e5)); }
+async function guardarGestion() {
+  const ped = allPedidos.find(x => x.id === _gestionId); if (!ped) return;
+  const etapa = document.getElementById('g-etapa').value, seg = document.getElementById('g-seg').value, txt = document.getElementById('g-nota').value.trim();
+  const notas = (ped.notas || []).slice();
+  if (txt) notas.push({ t: txt.slice(0, 600), by: (currentUser && currentUser.nombre) || '', at: Date.now() });
+  const data = { etapa, seguimiento: (etapa === 'cerrado' || etapa === 'perdido') ? '' : seg, notas, ultimaActividad: fb.serverTimestamp() };
+  try { await fb.updateDoc(fb.doc(db, 'pedidos', _gestionId), data); closeModal('modal-gestion'); }
+  catch (e) { document.getElementById('g-alert').innerHTML = '<div class="alert alert-error">No se pudo guardar: ' + esc(e.code || e.message) + '</div>'; }
+}
+
+// ───── Agenda de visitas ─────
+let _agFiltro = 'proximas';
+function abrirVisita(pre) {
+  pre = pre || {};
+  const disp = allProperties.filter(p => !p.eliminado && p.estado === 'disponible');
+  document.getElementById('v-prop').innerHTML = '<option value="">— Sin propiedad / otra —</option>' + disp.map(p => `<option value="${esc(p.id)}">${esc((p.tipo || '') + ' · ' + (p.ubic || ''))}</option>`).join('');
+  document.getElementById('v-prop').value = pre.propId || '';
+  document.getElementById('v-fecha').value = hoyStr(new Date(Date.now() + 864e5));
+  document.getElementById('v-hora').value = '10:00';
+  document.getElementById('v-cliente').value = pre.cliente || '';
+  document.getElementById('v-contacto').value = pre.contacto || '';
+  document.getElementById('v-nota').value = '';
+  document.getElementById('v-alert').innerHTML = '';
+  window._visitaPedido = pre.pedidoId || '';
+  document.getElementById('modal-visita').classList.add('open');
+}
+async function guardarVisita() {
+  const fecha = document.getElementById('v-fecha').value, hora = document.getElementById('v-hora').value || '10:00';
+  const propId = document.getElementById('v-prop').value, prop = allProperties.find(p => p.id === propId);
+  const cliente = document.getElementById('v-cliente').value.trim(), contacto = document.getElementById('v-contacto').value.trim(), nota = document.getElementById('v-nota').value.trim();
+  const al = document.getElementById('v-alert');
+  if (!fecha) { al.innerHTML = '<div class="alert alert-error">Elegí la fecha.</div>'; return; }
+  if (!prop && !nota) { al.innerHTML = '<div class="alert alert-error">Elegí una propiedad o escribí en la nota a dónde es la visita.</div>'; return; }
+  try {
+    await fb.addDoc(fb.collection(db, 'visitas'), {
+      fecha, hora, propId: propId || '', propTxt: prop ? ((prop.tipo || '') + ' · ' + (prop.ubic || '')) : (nota || '').slice(0, 120),
+      cliente: cliente.slice(0, 80), contacto: contacto.slice(0, 120), nota: nota.slice(0, 400), pedidoId: window._visitaPedido || '',
+      estado: 'programada', creadaPor: (currentUser && currentUser.nombre) || '', creada: fb.serverTimestamp(),
+    });
+    if (window._visitaPedido) { // el pedido pasa a etapa "visita" si todavía estaba al principio
+      const ped = allPedidos.find(x => x.id === window._visitaPedido);
+      if (ped && ['nuevo', 'contactado'].includes(ped.etapa || 'nuevo')) { try { await fb.updateDoc(fb.doc(db, 'pedidos', ped.id), { etapa: 'visita', seguimiento: fecha, ultimaActividad: fb.serverTimestamp() }); } catch (e) {} }
+    }
+    closeModal('modal-visita'); showPage('agenda');
+  } catch (e) { al.innerHTML = '<div class="alert alert-error">No se pudo guardar: ' + esc(e.code || e.message) + '</div>'; }
+}
+function gcalUrl(v) {
+  const [y, m, d] = String(v.fecha).split('-').map(Number); const [hh, mm] = String(v.hora || '10:00').split(':').map(Number);
+  const f = dt => dt.getFullYear() + _p2(dt.getMonth() + 1) + _p2(dt.getDate()) + 'T' + _p2(dt.getHours()) + _p2(dt.getMinutes()) + '00';
+  const ini = new Date(y, m - 1, d, hh, mm), fin = new Date(y, m - 1, d, hh + 1, mm);
+  const det = [v.cliente && 'Cliente: ' + v.cliente, v.contacto && 'Contacto: ' + v.contacto, v.nota].filter(Boolean).join('\n');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Visita: ' + (v.propTxt || '')) + '&dates=' + f(ini) + '/' + f(fin) + '&ctz=America%2FArgentina%2FBuenos_Aires&details=' + encodeURIComponent(det) + '&location=' + encodeURIComponent(v.propTxt || '');
+}
+function waRecordatorio(v) {
+  const n = waNum(v.contacto); if (!n) return '';
+  const txt = `Hola${v.cliente ? ' ' + v.cliente : ''}! Te recuerdo la visita del ${_fmtDia(v.fecha)} a las ${v.hora} hs: ${v.propTxt || ''}. ¡Te esperamos! ${BRAND.nombreCorto}`;
+  return 'https://wa.me/' + n + '?text=' + encodeURIComponent(txt);
+}
+function renderAgenda() {
+  actualizarBadgesCRM();
+  const cont = document.getElementById('ag-list'); if (!cont) return;
+  const hoy = hoyStr(), man = hoyStr(new Date(Date.now() + 864e5));
+  let lista = allVisitas.slice().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  const est = v => v.estado || 'programada';
+  if (_agFiltro === 'proximas') lista = lista.filter(v => est(v) === 'programada' && v.fecha >= hoy);
+  else if (_agFiltro === 'atrasadas') lista = lista.filter(v => est(v) === 'programada' && v.fecha < hoy);
+  else if (_agFiltro === 'historial') { lista = lista.filter(v => est(v) !== 'programada').reverse(); }
+  if (!lista.length) { cont.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div><h3>Sin visitas</h3><p>Agendá una visita desde acá o desde un pedido.</p></div>'; return; }
+  const dias = {}; lista.forEach(v => { (dias[v.fecha] = dias[v.fecha] || []).push(v); });
+  const ETQ = { programada: 'Programada', realizada: 'Realizada', cancelada: 'Cancelada' };
+  cont.innerHTML = Object.keys(dias).map(f => {
+    const nombre = f === hoy ? 'Hoy' : f === man ? 'Mañana' : new Date(f + 'T12:00:00').toLocaleDateString('es-AR', { weekday: 'long' });
+    return `<div class="ag-dia"><div class="ag-dia-t">${esc(nombre)} <span>${esc(_fmtDia(f))}</span></div>` + dias[f].map(v => {
+      const wa = waRecordatorio(v);
+      return `<div class="ag-card ${est(v)}">
+        <div class="ag-hora">${esc(v.hora || '')}</div>
+        <div class="ag-info"><strong>${esc(v.propTxt || 'Visita')}</strong>
+          ${v.cliente || v.contacto ? `<div>👤 ${esc([v.cliente, v.contacto].filter(Boolean).join(' · '))}</div>` : ''}
+          ${v.nota && v.propId ? `<div style="color:var(--gris)">${esc(v.nota)}</div>` : ''}
+          <span class="seg-badge ${est(v) === 'programada' ? '' : ''}">${esc(ETQ[est(v)] || est(v))}</span></div>
+        <div class="ag-actions">
+          ${est(v) === 'programada' ? `<button class="btn-gold" onclick="visitaEstado('${esc(v.id)}','realizada')">✓ Realizada</button><button class="btn-secondary" onclick="visitaEstado('${esc(v.id)}','cancelada')">Cancelar</button>` : `<button class="btn-secondary" onclick="visitaEstado('${esc(v.id)}','programada')">Reabrir</button>`}
+          <a class="btn-secondary" href="${esc(gcalUrl(v))}" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          ${wa ? `<a class="btn-secondary" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Recordar por WhatsApp</a>` : ''}
+          ${currentUser && currentUser.rol === 'admin' ? `<button class="btn-danger" onclick="visitaEliminar('${esc(v.id)}')">Eliminar</button>` : ''}
+        </div></div>`;
+    }).join('') + '</div>';
+  }).join('');
+}
+async function visitaEstado(id, estado) {
+  try { await fb.updateDoc(fb.doc(db, 'visitas', id), { estado }); } catch (e) { alert('No se pudo actualizar: ' + (e.code || e.message)); }
+}
+async function visitaEliminar(id) {
+  if (!confirm('¿Eliminar esta visita?')) return;
+  try { await fb.deleteDoc(fb.doc(db, 'visitas', id)); } catch (e) { alert('No se pudo eliminar: ' + (e.code || e.message)); }
+}
+
+// ───── Analítica (opcional, se activa desde Configuración) ─────
+function trackEvt(nombre) {
+  try { if (window.gtag) window.gtag('event', nombre); if (window.fbq) window.fbq('trackCustom', nombre); } catch (e) {}
+}
+function initAnalytics() {
+  if (currentUser) return;                         // no se mide al equipo
+  const s = appConfig.site || {};
+  const ga = String(s.ga || '').trim(), px = String(s.pixel || '').trim();
+  if (/^G-[A-Z0-9]{4,15}$/.test(ga) && !window._gaOn) {
+    window._gaOn = true;
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(sc);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', ga);
+  }
+  if (/^\d{8,20}$/.test(px) && !window._pxOn) {
+    window._pxOn = true;
+    /* eslint-disable */
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', px); window.fbq('track', 'PageView');
+  }
 }
 
 // ═══════════════ INFORMES ═══════════════
