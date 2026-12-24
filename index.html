@@ -3622,7 +3622,8 @@ async function renderUsers() {
       <td><span class="status-badge status-${u.estado === 'activo' ? 'active' : 'inactive'}">${esc(u.estado)}</span></td>
       <td style="display:flex;gap:8px">
         <button class="btn-secondary" data-id="${esc(u.id)}" onclick="editUser(this.dataset.id)" style="padding:6px 12px;font-size:11px">Editar</button>
-        ${u.id !== currentUser.id ? `<button class="btn-danger" data-id="${esc(u.id)}" data-estado="${esc(u.estado)}" onclick="toggleUserEstado(this.dataset.id,this.dataset.estado)">${u.estado === 'activo' ? 'Desactivar' : 'Activar'}</button>` : ''}
+        ${u.id !== currentUser.id ? `<button class="btn-danger" data-id="${esc(u.id)}" data-estado="${esc(u.estado)}" onclick="toggleUserEstado(this.dataset.id,this.dataset.estado)">${u.estado === 'activo' ? 'Desactivar' : 'Activar'}</button>
+        <button class="btn-danger" data-id="${esc(u.id)}" data-nombre="${esc(u.nombre || u.email || '')}" onclick="eliminarUser(this.dataset.id,this.dataset.nombre)">Eliminar</button>` : ''}
       </td>
     </tr>`).join('');
 }
@@ -3692,6 +3693,26 @@ async function toggleUserEstado(id, estado) {
   if (!confirm(nuevo === 'inactivo' ? '¿Desactivar este usuario? Ya no podrá ingresar.' : '¿Volver a activar este usuario?')) return;
   await fb.updateDoc(fb.doc(db, 'users', id), { estado: nuevo });
   renderUsers();
+}
+
+async function eliminarUser(id, nombre) {
+  if (!currentUser || currentUser.rol !== 'admin') return;
+  if (id === currentUser.id) { alert('No podés eliminar tu propia cuenta.'); return; }
+  if (!confirm('¿Eliminar a "' + nombre + '"? Se borra su perfil y su cuenta de acceso, y no se puede deshacer.\n\nSus propiedades, pedidos y recibos se conservan.')) return;
+  let aviso = '';
+  try {
+    if (agentOk()) {
+      const token = await auth.currentUser.getIdToken();
+      const d = await chatPost('/staff/eliminar-usuario', { uid: id }, token);
+      if (d.aviso) aviso = d.aviso;
+    } else {
+      // sin worker: se borra el perfil (pierde el acceso); la cuenta de Authentication queda sin uso
+      await fb.deleteDoc(fb.doc(db, 'users', id));
+      aviso = 'Se borró el perfil y ya no puede ingresar. Su cuenta de acceso sigue en Firebase → Authentication (podés borrarla ahí; con el asistente conectado se borra sola).';
+    }
+  } catch (e) { alert('No se pudo eliminar: ' + (e.message || e.code)); return; }
+  await renderUsers();
+  if (aviso) alert(aviso);
 }
 
 // ── MI PERFIL ──
