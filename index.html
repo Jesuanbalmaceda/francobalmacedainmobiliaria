@@ -513,6 +513,11 @@
   .ag-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:flex-start; }
   .ag-actions a, .ag-actions button { font-size:11px; padding:6px 10px; text-decoration:none; display:inline-block; }
 
+  .ag-card.alq.cobrado { border-left-color:#2d6a4f; } .ag-card.alq.pendiente { border-left-color:var(--oro); } .ag-card.alq.proximo { border-left-color:#d69e2e; } .ag-card.alq.vencido { border-left-color:#c53030; }
+  .alq-tabs { display:flex; gap:6px; margin:6px 0 16px; flex-wrap:wrap; } .alq-tabs button { padding:9px 16px; border:1px solid var(--gris-claro); background:#fff; font-family:inherit; font-size:13px; cursor:pointer; } .alq-tabs button.on { background:var(--negro); color:#fff; border-color:var(--negro); }
+  .alq-mes { display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; } .alq-mes strong { font-family:'Cormorant Garamond',serif; font-size:22px; min-width:160px; text-align:center; }
+  .ped-resumen .bad strong { color:#c53030; } .ped-resumen .warn strong { color:#975a16; }
+
   .pub-social-link { display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:14px;background:var(--crema);border:1px solid var(--gris-claro);color:var(--negro);text-decoration:none;font-size:14px;font-weight:600 }
   .pub-social-link:hover { background:#ece8e0 }
   .pub-btn-dark { background:var(--negro);color:var(--blanco);border:none;padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s }
@@ -689,6 +694,7 @@
     <button class="nav-tab" onclick="showPage('nueva')">Nueva Propiedad</button>
     <button class="nav-tab" onclick="showPage('pedidos')">Pedidos<span class="tab-badge badge-ped" style="display:none"></span></button>
     <button class="nav-tab" onclick="showPage('agenda')">Agenda<span class="tab-badge badge-ag" style="display:none"></span></button>
+    <button class="nav-tab" onclick="showPage('alquileres')">Alquileres<span class="tab-badge badge-alq" style="display:none"></span></button>
     <button class="nav-tab" onclick="showPage('captaciones')">Captaciones<span class="cap-badge" style="display:none"></span></button>
     <button class="nav-tab" onclick="showPage('asistente')">✨ Asistente</button>
     <button class="nav-tab admin-only" onclick="showPage('usuarios')" style="display:none">Usuarios</button>
@@ -1096,6 +1102,15 @@
         </div>
       </div>
       <div id="ag-list"></div>
+    </div>
+
+    <!-- ALQUILERES -->
+    <div class="page" id="page-alquileres">
+      <div class="page-header"><div><div class="page-title">Alquileres</div><div class="page-subtitle">Cobros mensuales, vencimientos de contratos, ajustes y recibos</div></div>
+        <button class="btn-gold" onclick="abrirContrato()">+ Nuevo contrato</button></div>
+      <div class="ped-resumen" id="alq-resumen"></div>
+      <div class="alq-tabs" id="alq-tabs"><button data-v="cobros" onclick="setAlqVista('cobros')">Cobros</button><button data-v="vencimientos" onclick="setAlqVista('vencimientos')">Vencimientos</button><button data-v="contratos" onclick="setAlqVista('contratos')">Contratos</button><button data-v="recibos" onclick="setAlqVista('recibos')">Recibos</button></div>
+      <div id="alq-body"></div>
     </div>
 
     <!-- CAPTACIONES -->
@@ -1556,6 +1571,86 @@
   </div>
 </div>
 
+<!-- CONTRATO -->
+<div class="modal-overlay" id="modal-contrato"><div class="modal" style="max-width:680px">
+  <div class="modal-header"><span class="modal-title" id="ct-titulo">Nuevo contrato</span><button class="modal-close" onclick="closeModal('modal-contrato')">×</button></div>
+  <div class="modal-body"><div id="ct-alert"></div>
+    <div class="field-group"><label>Propiedad del catálogo</label><select id="ct-prop" onchange="ctPropCambio()"></select></div>
+    <div class="field-group"><label>Propiedad (texto en recibos)</label><input type="text" id="ct-proptxt" maxlength="160" placeholder="Ej: Departamento · Rivadavia 123"></div>
+    <div class="form-section-title">Inquilino</div>
+    <div class="form-row"><div class="field-group"><label>Nombre</label><input type="text" id="ct-inq" maxlength="80"></div><div class="field-group"><label>Teléfono</label><input type="text" id="ct-inqc" maxlength="120"></div></div>
+    <div class="field-group"><label>Email (para enviar recibos)</label><input type="email" id="ct-inqe" maxlength="120"></div>
+    <div class="form-section-title">Propietario</div>
+    <div class="form-row"><div class="field-group"><label>Nombre</label><input type="text" id="ct-pro" maxlength="80"></div><div class="field-group"><label>Teléfono</label><input type="text" id="ct-proc" maxlength="120"></div></div>
+    <div class="field-group"><label>Email</label><input type="email" id="ct-proe" maxlength="120"></div>
+    <div class="form-section-title">Condiciones</div>
+    <div class="form-row"><div class="field-group"><label>Alquiler mensual</label><input type="text" id="ct-monto" inputmode="numeric"></div><div class="field-group"><label>Moneda</label><select id="ct-moneda"><option>ARS</option><option>USD</option></select></div></div>
+    <div class="form-row"><div class="field-group"><label>Inicio</label><input type="date" id="ct-inicio"></div><div class="field-group"><label>Fin</label><input type="date" id="ct-fin">
+      <div style="margin-top:6px;display:flex;gap:8px"><button type="button" class="link-btn" onclick="ctDuracion(24)">24 meses</button><button type="button" class="link-btn" onclick="ctDuracion(36)">36 meses</button></div></div></div>
+    <div class="field-group"><label>Llevar los cobros desde (mes)</label><input type="month" id="ct-desde"><div style="font-size:11px;color:var(--gris);margin-top:4px">Si el contrato ya venía corriendo, poné el mes actual: los meses anteriores no figuran como adeudados.</div></div>
+    <div class="form-row"><div class="field-group"><label>Día de cobro (1-28)</label><input type="number" id="ct-dia" min="1" max="28"></div><div class="field-group"><label>Punitorio diario (%)</label><input type="text" id="ct-pun" placeholder="Ej: 0,5"></div></div>
+    <div class="form-row"><div class="field-group"><label>Índice de ajuste</label><select id="ct-indice"></select></div><div class="field-group"><label>Ajuste cada</label><select id="ct-freq"><option value="3">3 meses</option><option value="4">4 meses</option><option value="6">6 meses</option><option value="12">12 meses</option><option value="0">No ajusta</option></select></div></div>
+    <div class="form-row"><div class="field-group"><label>Garantía</label><input type="text" id="ct-gar" maxlength="120"></div><div class="field-group"><label>Depósito</label><input type="text" id="ct-dep" maxlength="80"></div></div>
+    <div class="field-group"><label>Notas</label><textarea id="ct-nota" rows="2" maxlength="500"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-contrato')">Cancelar</button><button class="btn-gold" onclick="guardarContrato()">Guardar</button></div>
+</div></div>
+
+<!-- COBRO -->
+<div class="modal-overlay" id="modal-cobro"><div class="modal" style="max-width:520px">
+  <div class="modal-header"><span class="modal-title" id="cb-titulo">Cobro</span><button class="modal-close" onclick="closeModal('modal-cobro')">×</button></div>
+  <div class="modal-body"><div id="cb-alert"></div><div id="cb-sub" style="font-size:13px;color:var(--gris);margin-bottom:12px"></div>
+    <div class="form-row"><div class="field-group"><label>Monto cobrado</label><input type="text" id="cb-monto" inputmode="numeric"></div><div class="field-group"><label>Punitorios</label><input type="text" id="cb-pun" inputmode="numeric"></div></div>
+    <div class="form-row"><div class="field-group"><label>Fecha de pago</label><input type="date" id="cb-fecha"></div><div class="field-group"><label>Forma de pago</label><select id="cb-medio"><option>Efectivo</option><option>Transferencia</option><option>Cheque</option><option>Depósito</option><option>Otro</option></select></div></div>
+    <div class="field-group"><label>Observaciones (salen en el recibo)</label><textarea id="cb-nota" rows="2" maxlength="300"></textarea></div>
+    <div style="font-size:12px;color:var(--gris)">Al guardar se genera el recibo con número correlativo.</div>
+  </div>
+  <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-cobro')">Cancelar</button><button class="btn-gold" onclick="guardarCobro()">Cobrar y generar recibo</button></div>
+</div></div>
+
+<!-- RECIBO -->
+<div class="modal-overlay" id="modal-recibo"><div class="modal" style="max-width:560px">
+  <div class="modal-header"><span class="modal-title" id="rc-titulo">Recibo</span><button class="modal-close" onclick="closeModal('modal-recibo')">×</button></div>
+  <div class="modal-body"><div id="rc-alert"></div><div id="rc-resumen"></div></div>
+  <div class="modal-footer" style="flex-wrap:wrap;gap:8px">
+    <button class="btn-secondary" onclick="imprimirRecibo()">🖨 Imprimir</button>
+    <button class="btn-secondary" onclick="descargarRecibo()">⬇ Descargar PDF</button>
+    <button class="btn-secondary" id="rc-share" onclick="compartirRecibo()" style="display:none">📤 Compartir</button>
+    <button class="btn-gold" onclick="abrirEmailRecibo()">✉ Enviar por email</button>
+  </div>
+</div></div>
+
+<!-- ENVIAR RECIBO POR EMAIL -->
+<div class="modal-overlay" id="modal-email"><div class="modal" style="max-width:500px">
+  <div class="modal-header"><span class="modal-title">Enviar recibo por email</span><button class="modal-close" onclick="closeModal('modal-email')">×</button></div>
+  <div class="modal-body"><div id="em-alert"></div>
+    <div class="field-group"><label>Enviar a</label><input type="email" id="em-to" placeholder="correo@ejemplo.com" maxlength="120">
+      <div style="margin-top:6px;display:flex;gap:10px"><button type="button" class="link-btn" id="em-inq" onclick="emailRapido('inq')">Inquilino</button><button type="button" class="link-btn" id="em-prop" onclick="emailRapido('prop')">Propietario</button></div></div>
+    <div class="field-group"><label>Mensaje</label><textarea id="em-msg" rows="4" maxlength="1500"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-email')">Cancelar</button><button class="btn-gold" id="em-send" onclick="enviarReciboEmail()">Enviar PDF</button></div>
+</div></div>
+
+<!-- AJUSTE -->
+<div class="modal-overlay" id="modal-ajuste"><div class="modal" style="max-width:480px">
+  <div class="modal-header"><span class="modal-title">Actualizar alquiler</span><button class="modal-close" onclick="closeModal('modal-ajuste')">×</button></div>
+  <div class="modal-body"><div id="aj-alert"></div><strong id="aj-titulo"></strong><div id="aj-actual" style="font-size:13px;color:var(--gris);margin:4px 0 12px"></div>
+    <div class="form-row"><div class="field-group"><label>Aumento (%)</label><input type="text" id="aj-pct" inputmode="decimal" oninput="ajCalcular()" placeholder="Ej: 12,5"></div><div class="field-group"><label>Nuevo monto</label><input type="text" id="aj-monto" inputmode="numeric"></div></div>
+    <div class="field-group"><label>Rige desde</label><input type="date" id="aj-fecha"></div>
+    <div class="field-group"><label>Nota</label><input type="text" id="aj-nota" maxlength="200"></div>
+  </div>
+  <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-ajuste')">Cancelar</button><button class="btn-gold" onclick="guardarAjuste()">Guardar</button></div>
+</div></div>
+
+<!-- RENOVAR -->
+<div class="modal-overlay" id="modal-renovar"><div class="modal" style="max-width:460px">
+  <div class="modal-header"><span class="modal-title">Renovar contrato</span><button class="modal-close" onclick="closeModal('modal-renovar')">×</button></div>
+  <div class="modal-body"><div id="rn-alert"></div><strong id="rn-titulo"></strong>
+    <div class="form-row" style="margin-top:12px"><div class="field-group"><label>Nuevo fin</label><input type="date" id="rn-fin"></div><div class="field-group"><label>Alquiler mensual</label><input type="text" id="rn-monto" inputmode="numeric"></div></div>
+  </div>
+  <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-renovar')">Cancelar</button><button class="btn-gold" onclick="guardarRenovacion()">Renovar</button></div>
+</div></div>
+
 <!-- ============ FIREBASE ============ -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -1633,6 +1728,7 @@ function safeUrl(u) {
 const _LIBS = {
   xlsx: { url: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', ok: () => window.XLSX },
   qr:   { url: 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js', ok: () => window.QRCode },
+  jspdf: { url: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', ok: () => window.jspdf },
   h2c:  { url: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', ok: () => window.html2canvas }
 };
 const _libP = {};
@@ -1662,6 +1758,9 @@ let allProperties = [];
 let allPedidos = [];
 let allCaptaciones = [];
 let allVisitas = [];
+let allContratos = [];
+let allPagos = [];
+let allRecibos = [];
 let pendingFiles = [];
 let editingPropertyId = null;
 let editingUserId = null;
@@ -1739,7 +1838,7 @@ async function onLoggedIn(user) {
 function onLoggedOut() {
   _unsubs.forEach(u => { try { u(); } catch (e) {} });
   _unsubs = [];
-  currentUser = null; allProperties = []; allPedidos = []; allCaptaciones = []; allVisitas = [];
+  currentUser = null; allProperties = []; allPedidos = []; allCaptaciones = []; allVisitas = []; allContratos = []; allPagos = []; allRecibos = [];
   const app = document.getElementById('app');
   if (app) app.style.display = 'none';
   document.getElementById('site').style.display = 'flex';
@@ -1886,6 +1985,13 @@ async function subscribeStaff() {
     actualizarBadgesCRM();
     if (document.getElementById('page-pedidos').classList.contains('active')) renderPedidos();
   }, err => console.error('pedidos:', err)));
+
+  [['contratos', d => { allContratos = d; }], ['pagos', d => { allPagos = d; }], ['recibos', d => { allRecibos = d; }]].forEach(([nombre, set]) => {
+    _unsubs.push(fb.onSnapshot(fb.collection(db, nombre), snap => {
+      set(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      if (document.getElementById('page-alquileres') && document.getElementById('page-alquileres').classList.contains('active')) renderAlquileres(); else actualizarBadgeAlq();
+    }, err => console.error(nombre + ':', err)));
+  });
 
   _unsubs.push(fb.onSnapshot(fb.collection(db, 'visitas'), snap => {
     allVisitas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2264,11 +2370,12 @@ function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
-  const map = { catalogo:0, nueva:1, pedidos:2, agenda:3, captaciones:4, asistente:5, usuarios:6, informes:7, configuracion:8 };
+  const map = { catalogo:0, nueva:1, pedidos:2, agenda:3, alquileres:4, captaciones:5, asistente:6, usuarios:7, informes:8, configuracion:9 };
   const tabs = document.querySelectorAll('.nav-tab');
   if (tabs[map[name]]) tabs[map[name]].classList.add('active');
   if (name === 'pedidos') renderPedidos();
   if (name === 'agenda') renderAgenda();
+  if (name === 'alquileres') renderAlquileres();
   if (name === 'captaciones') renderCaptaciones();
   if (name === 'asistente') initAsistente();
   if (name === 'usuarios') renderUsers();
@@ -4277,6 +4384,423 @@ function initAnalytics() {
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init', px); window.fbq('track', 'PageView');
   }
+}
+
+// ═══════════════ ALQUILERES: COBROS · VENCIMIENTOS · CONTRATOS ═══════════════
+const _INDICES = ['ICL', 'IPC', 'CER', 'UVA', 'Porcentaje fijo', 'Sin ajuste'];
+const ymd = (y, m, d) => y + '-' + _p2(m) + '-' + _p2(d);
+const _dim = (y, m) => new Date(y, m, 0).getDate();
+function sumarMeses(s, n) { const [y, m, d] = s.split('-').map(Number); const t = new Date(y, m - 1 + n, 1); return ymd(t.getFullYear(), t.getMonth() + 1, Math.min(d, _dim(t.getFullYear(), t.getMonth() + 1))); }
+const diasEntre = (a, b) => Math.round((Date.parse(b + 'T12:00:00') - Date.parse(a + 'T12:00:00')) / 864e5);
+const mesActual = () => hoyStr().slice(0, 7);
+function sumarMesStr(mes, n) { const [y, m] = mes.split('-').map(Number); const t = new Date(y, m - 1 + n, 1); return t.getFullYear() + '-' + _p2(t.getMonth() + 1); }
+function nombreMes(mes) { const [y, m] = mes.split('-').map(Number); const s = new Date(y, m - 1, 1).toLocaleDateString('es-AR', { month: 'long', year: 'numeric' }); return s.charAt(0).toUpperCase() + s.slice(1); }
+const _mon = (n, mo) => (mo === 'USD' ? 'USD ' : '$ ') + Number(n || 0).toLocaleString('es-AR');
+const _contratoActivo = c => (c.estado || 'vigente') === 'vigente';
+
+// ───── cálculos ─────
+function cobrosDelMes(mes) {
+  const [y, m] = mes.split('-').map(Number), ini = mes + '-01', fin = ymd(y, m, _dim(y, m)), hoy = hoyStr(), out = [];
+  allContratos.forEach(c => {
+    if ((c.estado || 'vigente') === 'rescindido' || !c.inicio || !c.fin || c.inicio > fin || c.fin < ini) return;
+    if (c.cobrosDesde && mes < c.cobrosDesde) return;
+    let due = ymd(y, m, Math.min(c.diaPago || 5, _dim(y, m))); if (due < c.inicio) due = c.inicio;
+    const pago = allPagos.find(p => p.contratoId === c.id && p.periodo === mes);
+    let estado = 'pendiente', atraso = 0, pun = 0;
+    if (pago) estado = 'cobrado';
+    else if (due < hoy) { estado = 'vencido'; atraso = diasEntre(due, hoy); pun = Math.round((c.monto || 0) * ((Number(c.punitorio) || 0) / 100) * atraso); }
+    else if (diasEntre(hoy, due) <= 5) estado = 'proximo';
+    out.push({ c, due, pago, estado, atraso, pun, mes });
+  });
+  return out.sort((a, b) => a.due.localeCompare(b.due));
+}
+function proximoAjuste(c) {
+  const f = Number(c.frecuenciaMeses) || 0;
+  if (!f || c.indice === 'Sin ajuste' || !_contratoActivo(c)) return '';
+  const n = sumarMeses(c.ultimoAjuste || c.inicio, f);
+  return n < c.fin ? n : '';
+}
+const diasRestantes = c => diasEntre(hoyStr(), c.fin);
+function cobrosVencidosTotal() { let n = 0; for (let i = -2; i <= 0; i++) n += cobrosDelMes(sumarMesStr(mesActual(), i)).filter(r => r.estado === 'vencido').length; return n; }
+function actualizarBadgeAlq() {
+  const n = cobrosVencidosTotal() + allContratos.filter(c => _contratoActivo(c) && c.fin && diasRestantes(c) <= 30).length;
+  document.querySelectorAll('.badge-alq').forEach(b => { b.textContent = n; b.style.display = n ? '' : 'none'; });
+}
+
+// ───── enlaces ─────
+function waCobro(r) {
+  const n = waNum(r.c.inquilinoContacto); if (!n) return '';
+  const txt = `Hola${r.c.inquilino ? ' ' + r.c.inquilino.split(' ')[0] : ''}! Te escribo de ${BRAND.nombreCorto}. ` +
+    (r.estado === 'vencido' ? `Te recuerdo que el alquiler de ${nombreMes(r.mes)} (${r.c.propTxt || ''}) por ${_mon(r.c.monto, r.c.moneda)} venció el ${_fmtDia(r.due)}. ¿Podés confirmarme cuándo lo abonás? Gracias.` : `Te recuerdo que el alquiler de ${nombreMes(r.mes)} (${r.c.propTxt || ''}) por ${_mon(r.c.monto, r.c.moneda)} vence el ${_fmtDia(r.due)}. ¡Gracias!`);
+  return 'https://wa.me/' + n + '?text=' + encodeURIComponent(txt);
+}
+function waVencimiento(c, a) {
+  const n = waNum(a === 'prop' ? c.propietarioContacto : c.inquilinoContacto); if (!n) return '';
+  const nom = (a === 'prop' ? c.propietario : c.inquilino) || '';
+  const txt = `Hola${nom ? ' ' + nom.split(' ')[0] : ''}! Te escribo de ${BRAND.nombreCorto}. El contrato de alquiler de ${c.propTxt || 'la propiedad'} vence el ${_fmtDia(c.fin)}. Quería coordinar con vos cómo seguimos (renovación o entrega). ¡Gracias!`;
+  return 'https://wa.me/' + n + '?text=' + encodeURIComponent(txt);
+}
+const _cal = (titulo, ini, fin, det, loc, extra) => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titulo) + '&dates=' + ini.replace(/-/g, '') + '/' + fin.replace(/-/g, '') + '&ctz=America%2FArgentina%2FBuenos_Aires&details=' + encodeURIComponent(det || '') + '&location=' + encodeURIComponent(loc || '') + (extra || '');
+function gcalCobroMensual(c) {
+  const hoy = hoyStr(); let [y, m] = (c.inicio > hoy ? c.inicio : hoy).split('-').map(Number);
+  let due = ymd(y, m, Math.min(c.diaPago || 5, _dim(y, m))); if (due < (c.inicio > hoy ? c.inicio : hoy)) due = sumarMeses(due.slice(0, 8) + '01', 1).slice(0, 8) + _p2(Math.min(c.diaPago || 5, 28));
+  const sig = sumarMeses(due, 0); const fin = new Date(Date.parse(sig + 'T12:00:00') + 864e5); const finS = fin.getFullYear() + '-' + _p2(fin.getMonth() + 1) + '-' + _p2(fin.getDate());
+  return _cal('Cobrar alquiler: ' + (c.inquilino || '') + ' · ' + (c.propTxt || ''), due, finS, `Monto: ${_mon(c.monto, c.moneda)}`, c.propTxt, '&recur=' + encodeURIComponent('RRULE:FREQ=MONTHLY;UNTIL=' + c.fin.replace(/-/g, '')));
+}
+function gcalVencimiento(c) {
+  const fin = new Date(Date.parse(c.fin + 'T12:00:00') + 864e5); const finS = fin.getFullYear() + '-' + _p2(fin.getMonth() + 1) + '-' + _p2(fin.getDate());
+  return _cal('Vence contrato: ' + (c.inquilino || '') + ' · ' + (c.propTxt || ''), c.fin, finS, `Inquilino: ${c.inquilino || ''} ${c.inquilinoContacto || ''}\nPropietario: ${c.propietario || ''} ${c.propietarioContacto || ''}`, c.propTxt);
+}
+
+// ───── pantalla ─────
+let _alqVista = 'cobros', _alqMes = null, _ctFiltro = 'vigentes';
+function setAlqVista(v) { _alqVista = v; renderAlquileres(); }
+function alqMes(n) { _alqMes = sumarMesStr(_alqMes || mesActual(), n); renderAlquileres(); }
+function renderAlquileres() {
+  actualizarBadgeAlq();
+  const cont = document.getElementById('alq-body'); if (!cont) return;
+  _alqMes = _alqMes || mesActual();
+  const hoyMes = cobrosDelMes(mesActual()), vig = allContratos.filter(_contratoActivo);
+  const sum = (arr, f) => { const t = {}; arr.forEach(r => { const mo = r.c.moneda || 'ARS'; t[mo] = (t[mo] || 0) + f(r); }); return Object.keys(t).map(k => _mon(t[k], k)).join(' + ') || '—'; };
+  const venc = cobrosVencidosTotal(), porVencer = vig.filter(c => c.fin && diasRestantes(c) <= 90 && diasRestantes(c) >= 0).length, ajustes = vig.filter(c => { const a = proximoAjuste(c); return a && diasEntre(hoyStr(), a) <= 30; }).length;
+  document.getElementById('alq-resumen').innerHTML =
+    `<span>Contratos vigentes <strong>${vig.length}</strong></span>` +
+    `<span>Cobrado este mes <strong>${esc(sum(hoyMes.filter(r => r.estado === 'cobrado'), r => Number(r.pago.monto) || 0))}</strong></span>` +
+    `<span>Por cobrar este mes <strong>${esc(sum(hoyMes.filter(r => r.estado !== 'cobrado'), r => r.c.monto || 0))}</strong></span>` +
+    `<span class="${venc ? 'bad' : ''}">Cobros vencidos <strong>${venc}</strong></span>` +
+    `<span class="${porVencer ? 'warn' : ''}">Contratos por vencer (90 días) <strong>${porVencer}</strong></span>` +
+    `<span class="${ajustes ? 'warn' : ''}">Ajustes próximos <strong>${ajustes}</strong></span>`;
+  document.querySelectorAll('#alq-tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === _alqVista));
+  if (_alqVista === 'cobros') cont.innerHTML = htmlCobros();
+  else if (_alqVista === 'vencimientos') cont.innerHTML = htmlVencimientos();
+  else if (_alqVista === 'recibos') cont.innerHTML = htmlRecibos();
+  else cont.innerHTML = htmlContratos();
+}
+function htmlCobros() {
+  const rows = cobrosDelMes(_alqMes);
+  const ETQ = { cobrado: 'Cobrado', pendiente: 'Pendiente', proximo: 'Vence pronto', vencido: 'Vencido' };
+  let h = `<div class="alq-mes"><button class="btn-secondary" onclick="alqMes(-1)">◀</button><strong>${esc(nombreMes(_alqMes))}</strong><button class="btn-secondary" onclick="alqMes(1)">▶</button>${_alqMes !== mesActual() ? '<button class="link-btn" onclick="_alqMes=null;renderAlquileres()">Ir a este mes</button>' : ''}</div>`;
+  if (!rows.length) return h + '<div class="empty-state"><div class="empty-state-icon">🏠</div><h3>Sin cobros este mes</h3><p>Cargá un contrato en la pestaña Contratos y los cobros se generan solos mes a mes.</p></div>';
+  return h + rows.map(r => {
+    const aj = proximoAjuste(r.c), wa = waCobro(r);
+    const ajDue = aj && aj <= (_alqMes + '-31') && aj >= (_alqMes + '-01');
+    return `<div class="ag-card alq ${r.estado}">
+      <div class="ag-hora" style="min-width:54px">${esc(r.due.slice(8))}<div style="font-size:11px;font-family:'DM Sans'">${esc(r.due.slice(5, 7))}/${esc(r.due.slice(0, 4))}</div></div>
+      <div class="ag-info"><strong>${esc(r.c.inquilino || 'Inquilino')} — ${esc(r.c.propTxt || '')}</strong>
+        <div>${esc(_mon(r.pago ? r.pago.monto : r.c.monto, r.c.moneda))}${r.pago ? ` · cobrado el ${esc(_fmtDia(r.pago.fechaPago))}${r.pago.medio ? ' (' + esc(r.pago.medio) + ')' : ''}` : ''}</div>
+        ${r.estado === 'vencido' ? `<div style="color:#c53030">${r.atraso} día${r.atraso > 1 ? 's' : ''} de atraso${r.pun ? ` · punitorio estimado ${esc(_mon(r.pun, r.c.moneda))}` : ''}</div>` : ''}
+        ${ajDue ? `<div style="color:#975a16">📈 Corresponde actualizar el alquiler (${esc(r.c.indice || '')}) desde el ${esc(_fmtDia(aj))}</div>` : ''}
+        <span class="seg-badge ${r.estado === 'vencido' ? 'bad' : r.estado === 'proximo' ? 'warn' : ''}">${esc(ETQ[r.estado])}</span></div>
+      <div class="ag-actions">
+        ${r.estado === 'cobrado' && r.pago.reciboId ? `<button class="btn-gold" onclick="abrirRecibo('${esc(r.pago.reciboId)}')">🧾 Recibo</button>` : ''}
+        ${r.estado !== 'cobrado' ? `<button class="btn-gold" onclick="abrirCobro('${esc(r.c.id)}','${esc(r.mes)}')">Registrar cobro</button>` : (currentUser && currentUser.rol === 'admin' ? `<button class="btn-secondary" onclick="anularCobro('${esc(r.pago.id)}')">Anular cobro</button>` : '')}
+        ${r.estado !== 'cobrado' && wa ? `<a class="btn-secondary" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">${r.estado === 'vencido' ? 'Reclamar' : 'Recordar'} por WhatsApp</a>` : ''}
+        ${ajDue ? `<button class="btn-secondary" onclick="abrirAjuste('${esc(r.c.id)}')">Actualizar alquiler</button>` : ''}
+      </div></div>`;
+  }).join('');
+}
+function htmlVencimientos() {
+  const lista = allContratos.filter(c => _contratoActivo(c) && c.fin).sort((a, b) => a.fin.localeCompare(b.fin));
+  if (!lista.length) return '<div class="empty-state"><div class="empty-state-icon">📑</div><h3>Sin contratos vigentes</h3></div>';
+  return lista.map(c => {
+    const d = diasRestantes(c), cls = d < 0 ? 'vencido' : d <= 30 ? 'vencido' : d <= 60 ? 'proximo' : d <= 90 ? 'pendiente' : 'cobrado';
+    const txt = d < 0 ? `Venció hace ${-d} día${d < -1 ? 's' : ''}` : d === 0 ? 'Vence hoy' : `Vence en ${d} día${d > 1 ? 's' : ''}`;
+    const wi = waVencimiento(c, 'inq'), wp = waVencimiento(c, 'prop'), aj = proximoAjuste(c);
+    return `<div class="ag-card alq ${cls}">
+      <div class="ag-hora" style="min-width:54px">${esc(c.fin.slice(8))}<div style="font-size:11px;font-family:'DM Sans'">${esc(c.fin.slice(5, 7))}/${esc(c.fin.slice(0, 4))}</div></div>
+      <div class="ag-info"><strong>${esc(c.inquilino || 'Inquilino')} — ${esc(c.propTxt || '')}</strong>
+        <div>${esc(txt)} · ${esc(_mon(c.monto, c.moneda))} por mes</div>
+        ${aj ? `<div style="color:#975a16">📈 Próximo ajuste (${esc(c.indice || '')}): ${esc(_fmtDia(aj))}</div>` : ''}
+        <span class="seg-badge ${d <= 30 ? 'bad' : d <= 60 ? 'warn' : ''}">${d <= 90 ? 'Hay que renovar o cerrar' : 'En regla'}</span></div>
+      <div class="ag-actions">
+        <button class="btn-gold" onclick="abrirRenovar('${esc(c.id)}')">Renovar</button>
+        <button class="btn-secondary" onclick="finalizarContrato('${esc(c.id)}')">Finalizar</button>
+        ${wi ? `<a class="btn-secondary" href="${esc(wi)}" target="_blank" rel="noopener noreferrer">Avisar al inquilino</a>` : ''}
+        ${wp ? `<a class="btn-secondary" href="${esc(wp)}" target="_blank" rel="noopener noreferrer">Avisar al propietario</a>` : ''}
+        <a class="btn-secondary" href="${esc(gcalVencimiento(c))}" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+      </div></div>`;
+  }).join('');
+}
+function htmlContratos() {
+  let lista = allContratos.slice().sort((a, b) => String(a.fin || '').localeCompare(String(b.fin || '')));
+  if (_ctFiltro === 'vigentes') lista = lista.filter(_contratoActivo);
+  const head = `<div class="ped-filtros"><select onchange="_ctFiltro=this.value;renderAlquileres()"><option value="vigentes" ${_ctFiltro === 'vigentes' ? 'selected' : ''}>Vigentes</option><option value="todos" ${_ctFiltro === 'todos' ? 'selected' : ''}>Todos</option></select><button class="btn-gold" onclick="abrirContrato()">+ Nuevo contrato</button></div>`;
+  if (!lista.length) return head + '<div class="empty-state"><div class="empty-state-icon">📑</div><h3>Sin contratos</h3><p>Cargá el primer contrato de alquiler.</p></div>';
+  return head + '<div class="properties-grid">' + lista.map(c => {
+    const aj = proximoAjuste(c), est = c.estado || 'vigente';
+    return `<div class="property-card"><div class="card-header"><div style="flex:1"><div class="card-tipo">${esc(c.indice || 'Sin ajuste')}${c.frecuenciaMeses ? ' · cada ' + esc(String(c.frecuenciaMeses)) + ' meses' : ''}</div><div class="card-title">${esc(c.propTxt || 'Propiedad')}</div></div><span class="tag ${est === 'vigente' ? 'tag-disp' : 'tag-vendido'}">${esc(est)}</span></div>
+      <div class="card-body"><div class="card-precio">${esc(_mon(c.monto, c.moneda))} <span style="font-size:12px;font-family:'DM Sans';color:var(--gris)">por mes</span></div>
+        <div style="font-size:13px;margin-top:6px">👤 ${esc(c.inquilino || '')}${c.inquilinoContacto ? ' · ' + esc(c.inquilinoContacto) : ''}</div>
+        <div style="font-size:13px">🏠 Propietario: ${esc(c.propietario || '—')}${c.propietarioContacto ? ' · ' + esc(c.propietarioContacto) : ''}</div>
+        <div style="font-size:12px;color:var(--gris);margin-top:6px">${esc(_fmtDia(c.inicio || ''))} → ${esc(_fmtDia(c.fin || ''))} · cobro el día ${esc(String(c.diaPago || 5))}${aj ? ' · próximo ajuste ' + esc(_fmtDia(aj)) : ''}</div>
+        ${c.garantia || c.deposito ? `<div style="font-size:12px;color:var(--gris)">${c.garantia ? 'Garantía: ' + esc(c.garantia) : ''}${c.garantia && c.deposito ? ' · ' : ''}${c.deposito ? 'Depósito: ' + esc(c.deposito) : ''}</div>` : ''}
+        ${c.nota ? `<div class="card-desc" style="margin-top:6px">${esc(c.nota)}</div>` : ''}
+        ${(c.ajustes || []).length ? `<div style="font-size:11px;color:var(--gris);margin-top:6px">Ajustes: ${(c.ajustes || []).slice(-3).map(a => esc(_fmtDia(a.fecha)) + ' → ' + esc(_mon(a.hasta, c.moneda))).join(' · ')}</div>` : ''}
+      </div>
+      <div class="card-footer" style="flex-wrap:wrap;gap:6px"><span></span><span style="display:flex;gap:6px;flex-wrap:wrap">
+        <a class="btn-secondary" style="font-size:11px;padding:5px 10px;text-decoration:none" href="${esc(gcalCobroMensual(c))}" target="_blank" rel="noopener noreferrer">📅 Cobro mensual al calendario</a>
+        <button class="btn-secondary" style="font-size:11px;padding:5px 10px" onclick="abrirAjuste('${esc(c.id)}')">Actualizar alquiler</button>
+        <button class="btn-gold" style="font-size:11px;padding:5px 10px" onclick="abrirContrato('${esc(c.id)}')">Editar</button>
+        ${currentUser && currentUser.rol === 'admin' ? `<button class="btn-danger" style="font-size:11px;padding:5px 10px" onclick="eliminarContrato('${esc(c.id)}')">Eliminar</button>` : ''}</span></div></div>`;
+  }).join('') + '</div>';
+}
+
+// ───── contrato (alta / edición) ─────
+let _ctId = null;
+function abrirContrato(id) {
+  _ctId = id || null; const c = id ? allContratos.find(x => x.id === id) : null; if (id && !c) return;
+  const props = allProperties.filter(p => !p.eliminado && /alquiler/i.test(p.op || ''));
+  document.getElementById('ct-prop').innerHTML = '<option value="">— Otra / no cargada en el catálogo —</option>' + props.map(p => `<option value="${esc(p.id)}">${esc((p.tipo || '') + ' · ' + (p.ubic || ''))}</option>`).join('');
+  document.getElementById('ct-indice').innerHTML = _INDICES.map(i => `<option>${i}</option>`).join('');
+  const set = (k, v) => { document.getElementById(k).value = v == null ? '' : v; };
+  document.getElementById('ct-titulo').textContent = c ? 'Editar contrato' : 'Nuevo contrato de alquiler';
+  set('ct-prop', c ? c.propId : ''); set('ct-proptxt', c ? c.propTxt : '');
+  set('ct-inq', c && c.inquilino); set('ct-inqc', c && c.inquilinoContacto); set('ct-inqe', c && c.inquilinoEmail); set('ct-pro', c && c.propietario); set('ct-proc', c && c.propietarioContacto); set('ct-proe', c && c.propietarioEmail);
+  set('ct-monto', c ? c.monto : ''); set('ct-moneda', c ? c.moneda : 'ARS'); set('ct-inicio', c ? c.inicio : hoyStr()); set('ct-fin', c ? c.fin : sumarMeses(hoyStr(), 24));
+  set('ct-dia', c ? c.diaPago : 5); set('ct-desde', c ? (c.cobrosDesde || '') : mesActual()); set('ct-indice', c ? c.indice : 'ICL'); set('ct-freq', c ? (c.frecuenciaMeses == null ? 12 : c.frecuenciaMeses) : 12);
+  set('ct-pun', c ? c.punitorio : ''); set('ct-gar', c && c.garantia); set('ct-dep', c && c.deposito); set('ct-nota', c && c.nota);
+  document.getElementById('ct-alert').innerHTML = '';
+  document.getElementById('modal-contrato').classList.add('open');
+}
+function ctPropCambio() {
+  const p = allProperties.find(x => x.id === document.getElementById('ct-prop').value); if (!p) return;
+  document.getElementById('ct-proptxt').value = (p.tipo || '') + ' · ' + (p.ubic || '');
+  const a = p.alquilerData || {};
+  const ix = _INDICES.find(i => i.toLowerCase() === String(a.indiceActualizacion || '').toLowerCase()); if (ix) document.getElementById('ct-indice').value = ix;
+  const fr = document.getElementById('ct-freq'); if ([...fr.options].some(o => o.value === String(a.frecuenciaActualizacion))) fr.value = String(a.frecuenciaActualizacion);
+  if (p.precio && !document.getElementById('ct-monto').value) { document.getElementById('ct-monto').value = _num(p.precio); if (p.moneda) document.getElementById('ct-moneda').value = p.moneda === 'USD' ? 'USD' : 'ARS'; }
+  if (p.contacto && !document.getElementById('ct-pro').value) document.getElementById('ct-pro').value = p.contacto;
+}
+function ctDuracion(m) { const i = document.getElementById('ct-inicio').value; if (i) document.getElementById('ct-fin').value = sumarMeses(i, m); }
+async function guardarContrato() {
+  const g = k => document.getElementById(k).value.trim(), al = document.getElementById('ct-alert');
+  const propId = g('ct-prop'), prop = allProperties.find(p => p.id === propId);
+  const propTxt = g('ct-proptxt') || (prop ? (prop.tipo || '') + ' · ' + (prop.ubic || '') : '');
+  const monto = _num(g('ct-monto')), inicio = g('ct-inicio'), fin = g('ct-fin');
+  const err = !g('ct-inq') ? 'Falta el nombre del inquilino.' : !propTxt ? 'Elegí la propiedad o escribí cuál es.' : !monto ? 'Falta el monto mensual.' : !inicio || !fin ? 'Faltan las fechas del contrato.' : fin <= inicio ? 'La fecha de fin tiene que ser posterior al inicio.' : [g('ct-inqe'), g('ct-proe')].some(e => e && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(e)) ? 'Revisá los emails: alguno no es válido.' : '';
+  if (err) { al.innerHTML = '<div class="alert alert-error">' + esc(err) + '</div>'; return; }
+  const data = {
+    propId, propTxt: propTxt.slice(0, 160), inquilino: g('ct-inq').slice(0, 80), inquilinoContacto: g('ct-inqc').slice(0, 120), inquilinoEmail: g('ct-inqe').slice(0, 120), propietarioEmail: g('ct-proe').slice(0, 120), propietario: g('ct-pro').slice(0, 80), propietarioContacto: g('ct-proc').slice(0, 120),
+    monto, moneda: g('ct-moneda') === 'USD' ? 'USD' : 'ARS', inicio, fin, diaPago: Math.min(28, Math.max(1, parseInt(g('ct-dia')) || 5)),
+    indice: g('ct-indice'), frecuenciaMeses: parseInt(g('ct-freq')) || 0, punitorio: Math.max(0, Number(String(g('ct-pun')).replace(',', '.')) || 0),
+    cobrosDesde: /^\d{4}-\d{2}$/.test(g('ct-desde')) ? g('ct-desde') : '',
+    garantia: g('ct-gar').slice(0, 120), deposito: g('ct-dep').slice(0, 80), nota: g('ct-nota').slice(0, 500),
+  };
+  try {
+    if (_ctId) await fb.updateDoc(fb.doc(db, 'contratos', _ctId), data);
+    else await fb.addDoc(fb.collection(db, 'contratos'), { ...data, estado: 'vigente', ultimoAjuste: inicio, ajustes: [], creadoPor: (currentUser && currentUser.nombre) || '', creado: fb.serverTimestamp() });
+    closeModal('modal-contrato');
+  } catch (e) { al.innerHTML = '<div class="alert alert-error">No se pudo guardar: ' + esc(e.code || e.message) + '</div>'; }
+}
+async function eliminarContrato(id) {
+  if (!confirm('¿Eliminar este contrato? Los cobros registrados quedan guardados pero dejan de mostrarse.')) return;
+  try { await fb.deleteDoc(fb.doc(db, 'contratos', id)); } catch (e) { alert('No se pudo eliminar: ' + (e.code || e.message)); }
+}
+async function finalizarContrato(id) {
+  if (!confirm('¿Marcar este contrato como finalizado? Dejan de generarse cobros.')) return;
+  try { await fb.updateDoc(fb.doc(db, 'contratos', id), { estado: 'finalizado' }); } catch (e) { alert('No se pudo actualizar: ' + (e.code || e.message)); }
+}
+
+// ───── cobros ─────
+let _cobro = null;
+function abrirCobro(cid, mes) {
+  const r = cobrosDelMes(mes).find(x => x.c.id === cid); if (!r) return; _cobro = r;
+  document.getElementById('cb-titulo').textContent = `${r.c.inquilino || ''} — ${nombreMes(mes)}`;
+  document.getElementById('cb-sub').textContent = `${r.c.propTxt || ''} · vencía el ${_fmtDia(r.due)}`;
+  document.getElementById('cb-monto').value = r.c.monto || ''; document.getElementById('cb-pun').value = r.pun || '';
+  document.getElementById('cb-fecha').value = hoyStr(); document.getElementById('cb-medio').value = 'Efectivo'; document.getElementById('cb-nota').value = '';
+  document.getElementById('cb-alert').innerHTML = '';
+  document.getElementById('modal-cobro').classList.add('open');
+}
+async function guardarCobro() {
+  const r = _cobro; if (!r) return;
+  const monto = _num(document.getElementById('cb-monto').value), fecha = document.getElementById('cb-fecha').value, al = document.getElementById('cb-alert');
+  if (!monto || !fecha) { al.innerHTML = '<div class="alert alert-error">Completá el monto y la fecha.</div>'; return; }
+  try {
+    const pun = _num(document.getElementById('cb-pun').value), medio = document.getElementById('cb-medio').value, nota = document.getElementById('cb-nota').value.trim().slice(0, 300);
+    const por = (currentUser && currentUser.nombre) || '';
+    const rec = {
+      pto: '0001', numero: await getNextNumero('recibo_counter'), fecha, periodo: r.mes, contratoId: r.c.id, inquilino: r.c.inquilino || '', inquilinoEmail: r.c.inquilinoEmail || '', propietario: r.c.propietario || '', propietarioEmail: r.c.propietarioEmail || '',
+      propTxt: r.c.propTxt || '', concepto: 'Alquiler ' + nombreMes(r.mes), monto, punitorio: pun, total: monto + pun, moneda: r.c.moneda || 'ARS', medio, nota, emitidoPor: por, anulado: false,
+    };
+    const ref = await fb.addDoc(fb.collection(db, 'recibos'), { ...rec, creado: fb.serverTimestamp() });
+    await fb.setDoc(fb.doc(db, 'pagos', r.c.id + '_' + r.mes), {
+      contratoId: r.c.id, periodo: r.mes, monto, moneda: r.c.moneda || 'ARS', punitorio: pun, fechaPago: fecha, medio, nota, reciboId: ref.id, registradoPor: por, creado: fb.serverTimestamp(),
+    });
+    closeModal('modal-cobro'); abrirRecibo({ id: ref.id, ...rec });
+  } catch (e) { al.innerHTML = '<div class="alert alert-error">No se pudo guardar: ' + esc(e.code || e.message) + '</div>'; }
+}
+async function anularCobro(pagoId) {
+  if (!confirm('¿Anular este cobro? Vuelve a figurar como pendiente.')) return;
+  try {
+    const p = allPagos.find(x => x.id === pagoId);
+    if (p && p.reciboId) await fb.updateDoc(fb.doc(db, 'recibos', p.reciboId), { anulado: true, anuladoPor: (currentUser && currentUser.nombre) || '' });
+    await fb.deleteDoc(fb.doc(db, 'pagos', pagoId));
+  } catch (e) { alert('No se pudo anular: ' + (e.code || e.message)); }
+}
+
+// ───── ajuste de alquiler y renovación ─────
+let _ajId = null;
+function abrirAjuste(id) {
+  const c = allContratos.find(x => x.id === id); if (!c) return; _ajId = id;
+  document.getElementById('aj-titulo').textContent = (c.inquilino || '') + ' — ' + (c.propTxt || '');
+  document.getElementById('aj-actual').textContent = `Alquiler actual: ${_mon(c.monto, c.moneda)} · índice: ${c.indice || 'Sin ajuste'}`;
+  document.getElementById('aj-pct').value = ''; document.getElementById('aj-monto').value = c.monto || '';
+  document.getElementById('aj-fecha').value = proximoAjuste(c) || hoyStr(); document.getElementById('aj-nota').value = ''; document.getElementById('aj-alert').innerHTML = '';
+  document.getElementById('modal-ajuste').classList.add('open');
+}
+function ajCalcular() {
+  const c = allContratos.find(x => x.id === _ajId); const p = Number(String(document.getElementById('aj-pct').value).replace(',', '.'));
+  if (c && p) document.getElementById('aj-monto').value = Math.round((c.monto || 0) * (1 + p / 100));
+}
+async function guardarAjuste() {
+  const c = allContratos.find(x => x.id === _ajId); if (!c) return;
+  const nuevo = _num(document.getElementById('aj-monto').value), fecha = document.getElementById('aj-fecha').value, al = document.getElementById('aj-alert');
+  if (!nuevo || !fecha) { al.innerHTML = '<div class="alert alert-error">Completá el nuevo monto y la fecha desde la que rige.</div>'; return; }
+  const ajustes = (c.ajustes || []).concat([{ fecha, desde: c.monto || 0, hasta: nuevo, nota: document.getElementById('aj-nota').value.trim().slice(0, 200), por: (currentUser && currentUser.nombre) || '' }]);
+  try { await fb.updateDoc(fb.doc(db, 'contratos', c.id), { monto: nuevo, ultimoAjuste: fecha, ajustes }); closeModal('modal-ajuste'); }
+  catch (e) { al.innerHTML = '<div class="alert alert-error">No se pudo guardar: ' + esc(e.code || e.message) + '</div>'; }
+}
+let _rnId = null;
+function abrirRenovar(id) {
+  const c = allContratos.find(x => x.id === id); if (!c) return; _rnId = id;
+  document.getElementById('rn-titulo').textContent = (c.inquilino || '') + ' — ' + (c.propTxt || '');
+  document.getElementById('rn-fin').value = sumarMeses(c.fin, 24); document.getElementById('rn-monto').value = c.monto || ''; document.getElementById('rn-alert').innerHTML = '';
+  document.getElementById('modal-renovar').classList.add('open');
+}
+async function guardarRenovacion() {
+  const c = allContratos.find(x => x.id === _rnId); if (!c) return;
+  const fin = document.getElementById('rn-fin').value, monto = _num(document.getElementById('rn-monto').value), al = document.getElementById('rn-alert');
+  if (!fin || fin <= c.fin || !monto) { al.innerHTML = '<div class="alert alert-error">Poné una fecha de fin posterior a la actual y el monto.</div>'; return; }
+  const data = { fin, estado: 'vigente' };
+  if (monto !== c.monto) { data.monto = monto; data.ultimoAjuste = hoyStr(); data.ajustes = (c.ajustes || []).concat([{ fecha: hoyStr(), desde: c.monto || 0, hasta: monto, nota: 'Renovación', por: (currentUser && currentUser.nombre) || '' }]); }
+  try { await fb.updateDoc(fb.doc(db, 'contratos', c.id), data); closeModal('modal-renovar'); }
+  catch (e) { al.innerHTML = '<div class="alert alert-error">No se pudo guardar: ' + esc(e.code || e.message) + '</div>'; }
+}
+
+// ═══════════════ RECIBOS DE PAGO (PDF · imprimir · email · guardados) ═══════════════
+function numALetras(n) {
+  n = Math.floor(Math.abs(Number(n) || 0)); if (n === 0) return 'cero';
+  const U = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+  const D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+  const C = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+  const m1000 = x => { if (x === 100) return 'cien'; const s = [], c = Math.floor(x / 100), r = x % 100; if (c) s.push(C[c]); if (r < 30) { if (r) s.push(U[r]); } else { const d = Math.floor(r / 10), u = r % 10; s.push(D[d] + (u ? ' y ' + U[u] : '')); } return s.join(' '); };
+  const apoc = t => t.replace(/veintiuno$/, 'veintiún').replace(/uno$/, 'un');
+  const mm = Math.floor(n / 1e6), mil = Math.floor((n % 1e6) / 1000), res = n % 1000, p = [];
+  if (mm) p.push(mm === 1 ? 'un millón' : apoc(m1000(mm)) + ' millones');
+  if (mil) p.push(mil === 1 ? 'mil' : apoc(m1000(mil)) + ' mil');
+  if (res) p.push(m1000(res));
+  return p.join(' ');
+}
+const reciboNro = r => (r.pto || '0001') + '-' + String(r.numero || 0).padStart(8, '0');
+const _pdfSafe = s => String(s == null ? '' : s).replace(/[^\x20-\x7E\u00A0-\u00FF]/g, '-').replace(/\s+/g, ' ').trim();
+const _monedaTxt = m => (m === 'USD' ? 'dólares estadounidenses' : 'pesos');
+
+async function reciboPdf(r) {
+  await ensureLib('jspdf');
+  const d = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' });
+  const W = 210, H = 148, M = 12, total = (Number(r.monto) || 0) + (Number(r.punitorio) || 0);
+  d.setDrawColor(40); d.setLineWidth(.4); d.rect(8, 8, W - 16, H - 16);
+  d.setTextColor(0); d.setFont('helvetica', 'bold'); d.setFontSize(16); d.text(_pdfSafe(BRAND.nombre), M + 2, 21);
+  d.setFont('helvetica', 'normal'); d.setFontSize(9); d.setTextColor(90);
+  d.text(_pdfSafe(BRAND.ciudad + (BRAND.matricula ? ' - ' + BRAND.matricula : '')), M + 2, 26.5);
+  d.setTextColor(0); d.rect(140, 12, 58, 21);
+  d.setFont('helvetica', 'bold'); d.setFontSize(14); d.text('RECIBO', 169, 19.5, { align: 'center' });
+  d.setFontSize(10); d.text('N° ' + reciboNro(r), 169, 25.5, { align: 'center' });
+  d.setFont('helvetica', 'normal'); d.setFontSize(9); d.text('Fecha: ' + _fmtDia(r.fecha), 169, 30.5, { align: 'center' });
+  d.line(M + 2, 38, W - M - 2, 38);
+  let y = 48; d.setFontSize(11);
+  const linea = (label, val) => { d.setFont('helvetica', 'bold'); d.text(label, M + 2, y); d.setFont('helvetica', 'normal'); const t = d.splitTextToSize(_pdfSafe(val), W - M * 2 - 46); d.text(t, M + 44, y); y += 5.6 * t.length + 2; };
+  linea('Recibimos de:', r.inquilino || '');
+  linea('La suma de:', `${numALetras(total)} ${_monedaTxt(r.moneda)} (${_mon(total, r.moneda)})`);
+  linea('En concepto de:', r.concepto || '');
+  linea('Propiedad:', r.propTxt || '');
+  if (Number(r.punitorio)) linea('Detalle:', `Alquiler ${_mon(r.monto, r.moneda)} + punitorios ${_mon(r.punitorio, r.moneda)}`);
+  linea('Forma de pago:', r.medio || '');
+  if (r.nota) linea('Observaciones:', r.nota);
+  d.setDrawColor(40); d.line(140, H - 30, W - M - 2, H - 30); d.setFontSize(8); d.text('Firma y aclaración', 169, H - 26, { align: 'center' });
+  d.setTextColor(120); d.setFontSize(7.5);
+  d.text(_pdfSafe('Comprobante de pago de alquiler. No válido como factura. Emitido por ' + (r.emitidoPor || BRAND.nombreCorto) + '.'), M + 2, H - 13);
+  if (r.anulado) { d.setTextColor(200, 0, 0); d.setFont('helvetica', 'bold'); d.setFontSize(54); d.text('ANULADO', 105, 90, { align: 'center', angle: 20 }); }
+  return d;
+}
+const _nombreArchivoRecibo = r => 'Recibo-' + reciboNro(r) + '-' + _pdfSafe(r.inquilino || '').replace(/[^\w\-]+/g, '_').slice(0, 30) + '.pdf';
+
+// ───── pantalla del recibo ─────
+let _recAbierto = null;
+function abrirRecibo(idOObj) {
+  const r = typeof idOObj === 'string' ? allRecibos.find(x => x.id === idOObj) : idOObj; if (!r) return; _recAbierto = r;
+  const total = (Number(r.monto) || 0) + (Number(r.punitorio) || 0);
+  document.getElementById('rc-titulo').textContent = 'Recibo N° ' + reciboNro(r) + (r.anulado ? ' (ANULADO)' : '');
+  document.getElementById('rc-resumen').innerHTML = `<div class="detail-row"><span class="detail-key">Recibimos de</span><span class="detail-val">${esc(r.inquilino || '')}</span></div>
+    <div class="detail-row"><span class="detail-key">Concepto</span><span class="detail-val">${esc(r.concepto || '')}</span></div>
+    <div class="detail-row"><span class="detail-key">Propiedad</span><span class="detail-val">${esc(r.propTxt || '')}</span></div>
+    <div class="detail-row"><span class="detail-key">Total</span><span class="detail-val"><strong>${esc(_mon(total, r.moneda))}</strong> (${esc(numALetras(total))})</span></div>
+    <div class="detail-row"><span class="detail-key">Fecha y forma de pago</span><span class="detail-val">${esc(_fmtDia(r.fecha))} · ${esc(r.medio || '')}</span></div>`;
+  document.getElementById('rc-alert').innerHTML = '';
+  document.getElementById('rc-share').style.display = (navigator.canShare && typeof File === 'function') ? '' : 'none';
+  document.getElementById('modal-recibo').classList.add('open');
+}
+async function _reciboBlob() { const d = await reciboPdf(_recAbierto); return { d, blob: d.output('blob') }; }
+function _rcMsg(t, ok) { document.getElementById('rc-alert').innerHTML = `<div class="alert alert-${ok ? 'success' : 'error'}">${esc(t)}</div>`; }
+async function imprimirRecibo() {
+  try {
+    const { blob } = await _reciboBlob(); const url = URL.createObjectURL(blob);
+    const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; f.src = url;
+    f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.open(url, '_blank'); } };
+    document.body.appendChild(f); setTimeout(() => { URL.revokeObjectURL(url); f.remove(); }, 120000);
+  } catch (e) { _rcMsg(e.message || 'No se pudo preparar el recibo.'); }
+}
+async function descargarRecibo() {
+  try { const { d } = await _reciboBlob(); d.save(_nombreArchivoRecibo(_recAbierto)); } catch (e) { _rcMsg(e.message || 'No se pudo generar el PDF.'); }
+}
+async function compartirRecibo() {
+  try {
+    const { blob } = await _reciboBlob(); const file = new File([blob], _nombreArchivoRecibo(_recAbierto), { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: 'Recibo ' + reciboNro(_recAbierto), text: 'Recibo de pago ' + reciboNro(_recAbierto) });
+    else _rcMsg('Este dispositivo no permite compartir archivos. Usá Descargar PDF o Enviar por email.');
+  } catch (e) { if (e.name !== 'AbortError') _rcMsg(e.message || 'No se pudo compartir.'); }
+}
+function abrirEmailRecibo() {
+  const r = _recAbierto, c = allContratos.find(x => x.id === r.contratoId) || {};
+  document.getElementById('em-to').value = r.inquilinoEmail || c.inquilinoEmail || '';
+  document.getElementById('em-msg').value = `Hola${r.inquilino ? ' ' + r.inquilino.split(' ')[0] : ''}, te adjunto el recibo N° ${reciboNro(r)} correspondiente a ${r.concepto || 'tu alquiler'}. ¡Gracias!\n${BRAND.nombre}`;
+  document.getElementById('em-alert').innerHTML = '';
+  document.getElementById('em-prop').style.display = (r.propietarioEmail || c.propietarioEmail) ? '' : 'none';
+  document.getElementById('em-inq').style.display = (r.inquilinoEmail || c.inquilinoEmail) ? '' : 'none';
+  document.getElementById('modal-email').classList.add('open');
+}
+function emailRapido(quien) {
+  const r = _recAbierto, c = allContratos.find(x => x.id === r.contratoId) || {};
+  document.getElementById('em-to').value = quien === 'prop' ? (r.propietarioEmail || c.propietarioEmail || '') : (r.inquilinoEmail || c.inquilinoEmail || '');
+}
+async function enviarReciboEmail() {
+  const r = _recAbierto, al = document.getElementById('em-alert'), to = document.getElementById('em-to').value.trim();
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(to)) { al.innerHTML = '<div class="alert alert-error">Escribí un email válido.</div>'; return; }
+  if (!agentOk()) { al.innerHTML = '<div class="alert alert-error">El envío por email necesita el servidor del asistente (ver la guía). Mientras tanto usá Descargar PDF o Compartir.</div>'; return; }
+  const btn = document.getElementById('em-send'); btn.disabled = true; btn.textContent = 'Enviando...'; al.innerHTML = '';
+  try {
+    const { d } = await _reciboBlob(); const b64 = d.output('datauristring').split(',')[1];
+    const token = await auth.currentUser.getIdToken();
+    await chatPost('/staff/recibo-email', { to, subject: `Recibo N° ${reciboNro(r)} - ${BRAND.nombreCorto}`, mensaje: document.getElementById('em-msg').value, filename: _nombreArchivoRecibo(r), pdf: b64, reciboId: r.id || '' }, token);
+    al.innerHTML = `<div class="alert alert-success">Recibo enviado a ${esc(to)}.</div>`;
+  } catch (e) { al.innerHTML = '<div class="alert alert-error">' + esc(e.message || 'No se pudo enviar.') + '</div>'; }
+  btn.disabled = false; btn.textContent = 'Enviar PDF';
+}
+
+// ───── listado de recibos guardados ─────
+let _recQ = '';
+function htmlRecibos() {
+  const q = _n(_recQ);
+  const lista = allRecibos.slice().sort((a, b) => (b.numero || 0) - (a.numero || 0)).filter(r => !q || _n([reciboNro(r), r.inquilino, r.propTxt, r.concepto].join(' ')).includes(q));
+  const head = `<div class="ped-filtros"><input type="text" placeholder="Buscar por número, inquilino o propiedad…" value="${esc(_recQ)}" oninput="_recQ=this.value;renderAlquileres();this.focus()"></div>`;
+  if (!lista.length) return head + '<div class="empty-state"><div class="empty-state-icon">🧾</div><h3>Sin recibos</h3><p>Se generan solos al registrar un cobro.</p></div>';
+  return head + lista.map(r => {
+    const total = (Number(r.monto) || 0) + (Number(r.punitorio) || 0);
+    return `<div class="ag-card alq ${r.anulado ? 'cancelada' : 'cobrado'}"><div class="ag-hora" style="font-size:16px;min-width:120px">${esc(reciboNro(r))}</div>
+      <div class="ag-info"><strong>${esc(r.inquilino || '')} — ${esc(r.propTxt || '')}</strong><div>${esc(r.concepto || '')} · ${esc(_mon(total, r.moneda))} · ${esc(_fmtDia(r.fecha))}</div>${r.anulado ? '<span class="seg-badge bad">Anulado</span>' : ''}</div>
+      <div class="ag-actions"><button class="btn-gold" onclick="abrirRecibo('${esc(r.id)}')">Abrir</button></div></div>`;
+  }).join('');
 }
 
 // ═══════════════ INFORMES ═══════════════
